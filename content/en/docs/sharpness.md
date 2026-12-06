@@ -5,22 +5,31 @@ date = "2026-07-15"
 weight = 20
 tags = ["sharpness"]
 categories = ["user doc"]
-lastmod = "2026-10-25"
+lastmod = "2026-12-06"
 +++
 
-Sharpness scoring measures detail to help you decide which photos to inspect first.
+Sharpness scoring measures detail to help you decide which frame in a burst to keep.
 
 ## Score Photos
 
 1. Open **Grid** view.
-2. Choose **Score AF Sharpness**.
-3. Enable the sharpness sort to show stronger candidates first. **AF-point sharpness** sorts by measured detail around the camera autofocus location.
-
-When you sort by AF-point sharpness, photos with a measurement appear first. General sharpness and Deep Review each have their own scores.
+2. Choose **Score Sharpness**.
 
 RawCull scores the selected photos, the photos shown by the current star filter, or the whole catalog. It adjusts the focus threshold for those photos and saves their scores and detected subject labels.
 
 Choose **Re-score** after changing scoring parameters. Canceling a run discards that run's results.
+
+## How Sharpness Is Measured
+
+The score is a **focus ratio** from 0 to 1: how much fine detail an extra blur removes from the area around the camera's autofocus point, or around the detected subject when there is no autofocus point. Exposure and contrast cancel out, so a darker or flatter frame is not marked softer than it is.
+
+The score is only comparable between frames of the same scene, so RawCull compares it within a burst:
+
+- **Burst views** order each burst's frames by sharpness. The grid and the loupe view sort by name or by similarity, never by sharpness.
+- **Sharpness** in the info panel's Culling section shows the frame's score relative to the sharpest frame in its burst, for example `Good · 78 % of burst best`. In a burst where every frame is soft, the best of them still reads as sharp. Frames outside a burst show the measured value.
+- The **recommended frame** in each burst and the sharpness badges use the same score.
+
+A featureless subject area, such as fog or plain sky, has no measurable focus, and its frames score 0.
 
 ## Scoring Parameters
 
@@ -30,7 +39,7 @@ The parameter sheet also controls thumbnail size, border exclusion, subject clas
 
 ## Good Practice
 
-- Compare scores only within the current catalog and scoring setup.
+- Compare scores only between frames of the same burst and scoring setup.
 - Inspect important candidates at high zoom.
 - Use [Focus Mask](/docs/focuspeaking/) to see where RawCull detects detail.
 - In a burst, combine sharpness with expression, pose, framing, and timing.
