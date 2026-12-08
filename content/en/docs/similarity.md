@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-11-11"
+lastmod = "2026-12-08"
 +++
 
 Similarity groups visually related frames into bursts and suggests strong candidates. It shortens review while leaving the final choice to you.
@@ -46,6 +46,10 @@ For a closer look at a few candidates, select them in Grid View and open [AI Ana
 Open **Close-ups** in Burst Review to inspect the active frame. Command-click frames or Shift-click a range in the filmstrip to compare multiple frames. Use **Jump to image** to go directly to the detected crops for a selected frame. Opening Burst Review from a specific frame in the culling grid starts on that frame.
 
 Choose an area to inspect or use the recorded autofocus point when available. The **JPG** and **RAW** source picker applies to both the main burst preview and the close-ups. The picker reads **RAW 9** when every relevant frame supports it. In a mixed selection, each crop identifies the decoder it used.
+
+Each close-up card in a burst shows why the burst recommendation came out as it did. A badge marks the **Recommended** frame with its confidence, the **Second best** frame, or **Your pick** after you choose a different winner. Four short rows show the frame's sharpness compared with the sharpest frame in the burst, its place in the burst, its Best Frame score, and whether the camera recorded an AF point. A line below says which preview the scores came from. The recommended and second-best cards add a short **Why**: how far ahead the frame is, one caution, and a reminder that sharpness is measured around the AF point (or on the main subject), not on the area you chose in the close-up. Hover over a row for details.
+
+When a value cannot be compared fairly, for example because a pinned reference comes from another burst, the card shows *Not comparable* and says why instead of a misleading number.
 
 The panel can detect human faces and, where supported, show experimental animal head and eye crops. Automatic detection pauses during catalog indexing and resumes afterward.
 
