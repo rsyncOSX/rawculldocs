@@ -1,16 +1,42 @@
 +++
 author = "Thomas Evensen"
 title = "Version 3.5.2"
-date = "2026-12-06"
+date = "2026-12-08"
 tags = ["changelog", "version 3.5.2"]
 categories = ["changelog"]
 +++
 
-{{% alert title="Not yet released" color="warning" %}}
-RawCull 3.5.2 is in development and not yet released. More updates will be included before release, so these notes will change.
-{{% /alert %}}
+Version 3.5.2 is submitted for update on the [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 
-RawCull 3.5.2 follows [3.5.1]({{< relref "version-3.5.1.md" >}}). Its main additions so far are burst-relative sharpness, burst evidence on close-up cards, and **XMP sidecar support**: RawCull can exchange star ratings and rejects with Lightroom Classic, Capture One, DxO PhotoLab, and other XMP-aware editors. See [XMP Sidecars](/docs/xmp/) for the full workflow.
+RawCull 3.5.2 follows [3.5.1]({{< relref "version-3.5.1.md" >}}). It adds **XMP sidecar support**: RawCull can exchange star ratings and rejects with Lightroom Classic, Capture One, DxO PhotoLab, and other XMP-aware editors. See [XMP Sidecars](/docs/xmp/) for the full workflow. Sharpness is now compared within each burst, and the close-up cards in Burst Review show the measurements behind each recommendation.
+
+## App Store changelog
+
+The **What's New** text for App Store Connect:
+
+```text
+RawCull 3.5.2 adds XMP sidecar support and clearer, burst-relative sharpness.
+
+XMP sidecars
+- Export Ratings to XMP and Import Ratings from XMP in the File menu exchange ratings and rejects with Lightroom Classic, Capture One, DxO PhotoLab and other XMP-aware editors. A preview shows every change first.
+- When a catalog opens, a banner shows if sidecars hold new ratings. Nothing is imported until you confirm.
+- When a rating changed in both places, choose for each photo which one to keep.
+- Copy can copy sidecars with the RAW files and write changed ratings to them first.
+
+Sharpness
+- Sharpness is one value, measured around the camera's AF point. Exposure and contrast no longer change it.
+- Badges, the recommended burst frame and the info panel now agree.
+- Each frame is compared with the sharpest frame in its burst, for example "78 % of burst best".
+- The grid and loupe view sort by name or similarity. Burst views order frames by sharpness.
+
+Burst Review
+- Close-up cards show the measurements behind the recommendation: sharpness, place in the burst, Best Frame score and AF point.
+- Badges mark the Recommended, Second best and Your pick frames, with a short explanation of why.
+- Values that cannot be compared fairly say so, with the reason.
+
+Fixes
+- RawCull no longer writes an rsync debug file to your home folder.
+```
 
 ## Exchange ratings through XMP sidecars
 
@@ -57,4 +83,4 @@ RawCull 3.5.2 follows [3.5.1]({{< relref "version-3.5.1.md" >}}). Its main addit
 - Added unit tests for the rating mapping between RawCull and XMP.
 - Moved the internal planning documents from the source repository to the technical documentation.
 
-These notes cover the changes from the `v3.5.1` tag through commit `95fe52d9` (RawCull 3.5.2, build 474).
+These notes cover the changes from the `v3.5.1` tag through the `v3.5.2` tag at commit `95fe52d9` (RawCull 3.5.2, build 474).
