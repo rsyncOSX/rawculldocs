@@ -6,7 +6,7 @@ tags = ["changelog", "version 3.5.1"]
 categories = ["changelog"]
 +++
 
-Version 3.5.1 is submitted for update on the [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
+Dowmload from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 
 RawCull 3.5.1 is a supplementary release to [3.4.9]({{< relref "version-3.4.9.md" >}}). It builds on the Review and burst AI assessment that 3.4.9 introduced, and adds no new models or package dependencies. It adds a **magnifier** and **focus overlays** to the Review photo, and shows where the AI and the measured best frames disagree in a burst. Compared with 3.4.9, it is also clearer which review type you are about to run, existing AI assessments are protected from an accidental rerun, and an AI run no longer cancels itself while loading its model.
 
