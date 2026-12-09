@@ -29,10 +29,11 @@ RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brin
 
 - The Burst Review filmstrip starts at the left edge, as in AI Assessment. The burst label is removed from the filmstrip. The frame counter and the close-up hint moved to the right, next to the frame arrows.
 - In narrow windows, **Apply People Ranking** and the JPG/RAW image source move into a **More** menu, so the main toolbar controls stay visible.
+- The review button reads **Mark Reviewed** before a burst is reviewed and **Undo Reviewed** after, in Burst Review, AI Assessment, Combined Review, and on the burst cards in the burst list. Before, Burst Review and the burst cards always said Mark Reviewed and only the icon changed.
 
 ## Under the hood
 
 - Removed code that was only used by the old next-group shortcut.
 - Added unit tests for browsing open bursts and for the reviewed and deferred checks.
 
-These notes cover the changes from the `v3.5.2` tag through commit `0a46b37e` (RawCull 3.5.3, build 476).
+These notes cover the changes from the `v3.5.2` tag through commit `80e13acc` (RawCull 3.5.3, build 476).
