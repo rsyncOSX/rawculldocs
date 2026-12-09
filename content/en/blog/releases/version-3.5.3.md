@@ -10,7 +10,7 @@ categories = ["changelog"]
 RawCull 3.5.3 is in development and not yet released. More updates will be included before release, so these notes will change.
 {{% /alert %}}
 
-RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come.
+RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come. The zoom view, the loupe and the review screens also respond faster.
 
 ## Browse bursts still open for review
 
@@ -41,9 +41,16 @@ RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brin
 - In narrow windows, **Apply People Ranking** and the JPG/RAW image source move into a **More** menu, so the main toolbar controls stay visible.
 - The review button reads **Mark Reviewed** before a burst is reviewed and **Undo Reviewed** after, in Burst Review, AI Assessment, Combined Review, and on the burst cards in the burst list. Before, Burst Review and the burst cards always said Mark Reviewed and only the icon changed.
 
+## Smoother zoom, loupe and review screens
+
+- The zoom view and the loupe now prepare each image for your display in the background. Before, RawCull could pause briefly while a large JPG preview or developed RAW image first appeared.
+- Panning and zooming in the zoom view redraws less of the window on each movement.
+- The grid, Review results, AI Assessment and the burst map find photos in the catalog faster. The difference is largest in big catalogs and after a Review run.
+
 ## Under the hood
 
 - Removed code that was only used by the old next-group shortcut.
 - Added unit tests for browsing open bursts, for the reviewed and deferred checks, and for the burst map.
+- Added unit tests for preparing loupe images for display, for finding Review masks and catalog photos, and for zoom updates while panning.
 
-These notes cover the changes from the `v3.5.2` tag through commit `f5de2aa1` (RawCull 3.5.3, build 476).
+These notes cover the changes from the `v3.5.2` tag through commit `62f18549` (RawCull 3.5.3, build 477).
