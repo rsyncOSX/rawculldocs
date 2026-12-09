@@ -10,7 +10,7 @@ categories = ["changelog"]
 RawCull 3.5.3 is in development and not yet released. More updates will be included before release, so these notes will change.
 {{% /alert %}}
 
-RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow.
+RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come.
 
 ## Browse bursts still open for review
 
@@ -18,6 +18,16 @@ RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brin
 - **Mark Reviewed** in Burst Review now opens the next open burst, the same as in AI Assessment. If no open burst follows, you stay on the current one.
 - **Previous Assessment** and **Next Assessment** in AI Assessment skip assessments whose burst is reviewed or deferred. Assessments from a catalog that isn't open are never skipped.
 - The `G` shortcut for the next group is removed. Leaving an unrated burst with `G` used to mark it deferred without asking. The new buttons leave a burst's review state unchanged.
+
+## See where you are with the burst map
+
+- The bar above the filmstrip shows a **burst map** with one tick per burst. Grey ticks are still open, green ticks are reviewed, and amber ticks are deferred. The current burst is taller and outlined in blue, with its position next to the map, for example "10 / 30".
+- In Burst Review, a small violet dot under a tick marks a burst that has an AI assessment. Click a tick to open that burst.
+- In AI Assessment the map shows the same bursts in the same order. Bursts without an AI assessment are greyed out and can't be picked. Click a tick to open that burst's assessment.
+- The map shows up to 60 bursts around the current one. Counts at either end, such as "‹ 40", show how many more there are.
+- Click the grid button next to the map to see every burst as a numbered tile over the image. Click a tile to jump to that burst. The overview floats over the image, so the image keeps its size.
+- The map updates as you move between bursts and mark them reviewed or deferred.
+- Turn it on or off with **View > Show Burst Map** (`Shift-Command-B`). It is on by default. While it is on, the bar above the filmstrip is always shown, even when the best-frame picks agree.
 
 ## A shared title for both views
 
@@ -34,6 +44,6 @@ RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brin
 ## Under the hood
 
 - Removed code that was only used by the old next-group shortcut.
-- Added unit tests for browsing open bursts and for the reviewed and deferred checks.
+- Added unit tests for browsing open bursts, for the reviewed and deferred checks, and for the burst map.
 
-These notes cover the changes from the `v3.5.2` tag through commit `80e13acc` (RawCull 3.5.3, build 476).
+These notes cover the changes from the `v3.5.2` tag through commit `f5de2aa1` (RawCull 3.5.3, build 476).
