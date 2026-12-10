@@ -10,7 +10,7 @@ categories = ["changelog"]
 RawCull 3.5.3 is in development and not yet released. More updates will be included before release, so these notes will change.
 {{% /alert %}}
 
-RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come. The zoom view, the loupe and the review screens also respond faster.
+RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come. The batch AI assessment keeps running while Settings is open, and a cancelled run can be continued. Panning in the zoom view and the review screens also respond faster.
 
 ## Browse bursts still open for review
 
@@ -41,9 +41,15 @@ RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brin
 - In narrow windows, **Apply People Ranking** and the JPG/RAW image source move into a **More** menu, so the main toolbar controls stay visible.
 - The review button reads **Mark Reviewed** before a burst is reviewed and **Undo Reviewed** after, in Burst Review, AI Assessment, Combined Review, and on the burst cards in the burst list. Before, Burst Review and the burst cards always said Mark Reviewed and only the icon changed.
 
-## Smoother zoom, loupe and review screens
+## Continue a cancelled AI assessment
 
-- The zoom view and the loupe now prepare each image for your display in the background. Before, RawCull could pause briefly while a large JPG preview or developed RAW image first appeared.
+- Opening Settings no longer stops the AI assessment of the bursts. Before, the Cache and AI tabs reloaded the AI models each time they opened, which cancelled the run and unloaded the Qwen model. AI Review and assessments started over MCP were stopped the same way. Downloading, removing or switching a model still stops a running task.
+- After you cancel the AI assessment, or it stops because the Qwen model changed, the AI assessment card shows **Continue** with the number of bursts left. Continue assesses only the bursts the run had not finished and keeps the results you already have. The burst that was being assessed when the run stopped is assessed again.
+- **Assess Closest Calls** and **Assess All Bursts** still start a new assessment. When results exist, they ask first, then clear the results and start over.
+- If the bursts change after the run stopped, for example after a new burst analysis or when you open another catalog, Continue is no longer offered and you start a new assessment.
+
+## Smoother zoom and review screens
+
 - Panning and zooming in the zoom view redraws less of the window on each movement.
 - The grid, Review results, AI Assessment and the burst map find photos in the catalog faster. The difference is largest in big catalogs and after a Review run.
 
@@ -51,6 +57,8 @@ RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brin
 
 - Removed code that was only used by the old next-group shortcut.
 - Added unit tests for browsing open bursts, for the reviewed and deferred checks, and for the burst map.
-- Added unit tests for preparing loupe images for display, for finding Review masks and catalog photos, and for zoom updates while panning.
+- Added unit tests for finding Review masks and catalog photos, and for zoom updates while panning.
+- Added unit tests for continuing a cancelled AI assessment and for keeping a running AI task when the models have not changed.
+- Fixed a build error in the narrow-window toolbar with Swift's main-actor isolation.
 
-These notes cover the changes from the `v3.5.2` tag through commit `62f18549` (RawCull 3.5.3, build 477).
+These notes cover the changes from the `v3.5.2` tag through commit `40a6dbf0` (RawCull 3.5.3, build 480).
