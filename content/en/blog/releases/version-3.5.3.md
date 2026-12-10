@@ -12,6 +12,37 @@ RawCull 3.5.3 is in development and not yet released. More updates will be inclu
 
 RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come. The batch AI assessment keeps running while Settings is open, and a cancelled run can be continued. Panning in the zoom view and the review screens also respond faster.
 
+## App Store changelog
+
+The **What's New** text for App Store Connect:
+
+```text
+RawCull 3.5.3 is a follow-up to 3.5.2. It joins Burst Review and AI Assessment into one workflow, adds a burst map, and makes the AI assessment of bursts more dependable.
+
+Burst Review and AI Assessment
+- Previous Burst and Next Burst skip bursts that are reviewed or deferred, so you only visit bursts that still need a decision.
+- Mark Reviewed opens the next open burst, in both Burst Review and AI Assessment.
+- Both views show the same title and the same burst numbers.
+- The review button reads Mark Reviewed or Undo Reviewed everywhere.
+
+Burst map
+- A map above the filmstrip shows every burst as open, reviewed or deferred, and where you are, for example "10 / 30".
+- Click a tick, or open the grid overview, to jump to any burst.
+- Turn it on or off with View > Show Burst Map (Shift-Command-B).
+
+AI assessment
+- Opening Settings no longer stops a running AI assessment.
+- A cancelled AI assessment can be continued where it stopped, keeping the results you already have. You can still start a new assessment.
+
+Faster and smoother
+- Panning and zooming in the zoom view are smoother.
+- The grid, Review results, AI Assessment and the burst map find photos faster, most of all in large catalogs.
+- In narrow windows, People Ranking and the image source move into a More menu, so the main controls stay visible.
+
+Changes
+- The G shortcut for the next group is removed. It could mark a burst deferred without asking. Use Previous Burst and Next Burst instead.
+```
+
 ## Browse bursts still open for review
 
 - Burst Review has new **Previous Burst** and **Next Burst** buttons to the right of **Close-ups**. They skip bursts that are reviewed or deferred, as well as single images, so they only visit bursts still waiting for a decision.
