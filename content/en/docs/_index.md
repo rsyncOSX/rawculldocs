@@ -52,9 +52,9 @@ Ratings, sharpness results, burst groups, and catalog state are saved automatica
 
 | View | Purpose |
 |---|---|
+| Burst Groups | Recommended starting point. Find bursts, review the suggested frames, and run AI assessment |
 | Loupe | Browse a list and inspect one photo at a time |
 | Grid | Rate, filter, and select many thumbnails |
-| Similarity | Analyze bursts, review suggested frames, and compare close-ups |
 | Semantic Search | Find locally indexed photos using a written description |
 | AI Analysis | Review selected or rated photographs with SAM 3 + CLIP, Qwen Vision, or Objects |
 | Combined Review | Compare 1–8 finalists using the full photo, close-ups, and AI results. Enable it in AI settings. |
