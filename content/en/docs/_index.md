@@ -11,11 +11,6 @@ Use RawCull to decide which RAW photos to keep before editing. You can preview a
 RawCull requires **macOS 27 (Golden Gate)** and an **Apple Silicon Mac**.  Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 {{% /alert %}}
 
-
-## Install
-
-Download RawCull from the [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
-
 ## Quick Start
 
 The recommended way to cull is the **Burst Groups** view. Scan the catalog once, then work through the bursts yourself or let AI assessment check them first.
