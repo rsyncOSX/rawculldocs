@@ -5,26 +5,35 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-12-08"
+lastmod = "2026-12-11"
 +++
 
-Similarity groups visually related frames into bursts and suggests strong candidates. It shortens review while leaving the final choice to you.
+The **Burst Groups** view groups visually related frames into bursts and suggests strong candidates. It is the recommended way to cull a catalog. It shortens review while leaving the final choice to you.
 
 RawCull can use DataComp CLIP or Apple Vision for visual grouping. Install and enable DataComp CLIP in **Settings > AI** to index a catalog for semantic search.
 
-## Analyze a Catalog
+## Find Burst Groups
 
-1. Open **Similarity**.
-2. Choose **Analyze Bursts**.
-3. Open **Needs Review** when analysis finishes.
+1. Open the **Burst Groups** view.
+2. Select **Find Burst Groups**.
+3. When the scan finishes, select **Open Review Queue** or **Needs review**.
 
-RawCull scores and indexes photos as needed. Choose **Re-index** after changing the catalog or updating the CLIP model.
+RawCull scores sharpness, indexes the photos, and groups them as needed. The **Review data** panel on the overview shows the progress of each step: Sharpness, CLIP index, Subject evidence, and Burst groups. Choose **Re-index** after changing the catalog or updating the CLIP model.
 
 Lower the similarity slider to group only very similar photos. Raise it to include more related frames.
 
+## AI Assessment
+
+The **AI assessment** panel on the Burst Groups overview checks the recommended and alternate frame of each burst with the local Qwen model. It is available when the burst lists are ready.
+
+- **Assess Closest Calls** checks only the bursts where the analysis is unsure between the two frames.
+- **Assess All Bursts** checks every burst.
+
+The findings can be wrong, and the assessment never changes your ratings. Review them before you decide.
+
 ## Review Bursts
 
-Each group can include a suggested pick and supporting sharpness or subject information. Open a group to inspect its filmstrip, rate frames, defer the group, mark it reviewed, or open **Compare** for a closer view.
+Each burst can include a suggested pick and supporting sharpness or subject information. In the queue, select **Open burst** to inspect its filmstrip and rate frames, **Mark Reviewed** when you are done, or **Defer** to save it for later. From an open burst you can also open **Compare** for a closer view.
 
 Use **Set pick** to override the suggestion. One-click **Keep Best** rates the suggested frame 3 stars and rejects the other frames; **Keep Top Two** rates the first two candidates 3 and 2 stars and rejects the rest. Review the suggestion before applying either action.
 
@@ -32,12 +41,13 @@ The main queues are:
 
 | Queue | Purpose |
 |---|---|
-| Needs Review | Bursts still awaiting a decision |
-| Deferred | Groups saved for later |
-| Marked Reviewed | Groups you have checked |
-| Single Images | Photos outside multi-frame bursts |
+| All bursts | Every burst found in the catalog |
+| Needs review | Bursts still awaiting a decision |
+| Saved for later | Bursts you deferred |
+| Completed | Bursts you marked reviewed |
+| Single images | Photos outside multi-frame bursts |
 
-Analysis results are cached for the catalog. Ratings and manual picks are saved with the rest of the culling data.
+Burst groups are cached for the catalog. Ratings and manual picks are saved with the rest of the culling data.
 
 For a closer look at a few candidates, select them in Grid View and open [AI Analysis](/docs/ai/).
 
