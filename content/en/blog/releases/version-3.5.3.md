@@ -6,11 +6,11 @@ tags = ["changelog", "version 3.5.3"]
 categories = ["changelog"]
 +++
 
-{{% alert title="Not yet released" color="warning" %}}
-RawCull 3.5.3 has been submitted for an update on the Apple App Store.
+{{% alert title="Release" color="warning" %}}
+Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 {{% /alert %}}
 
-RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). So far it brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come. The batch AI assessment keeps running while Settings is open, and a cancelled run can be continued. Panning in the zoom view and the review screens also respond faster.
+RawCull 3.5.3 follows [3.5.2]({{< relref "version-3.5.2.md" >}}). It brings **Burst Review** and **AI Assessment** closer together. Both views now share the same title, browse buttons, and Mark Reviewed behavior, so moving between them feels like one workflow. A new **burst map** shows where you are among all bursts and how far the review has come. The batch AI assessment keeps running while Settings is open, and a cancelled run can be continued. Panning in the zoom view and the review screens also respond faster.
 
 ## App Store changelog
 

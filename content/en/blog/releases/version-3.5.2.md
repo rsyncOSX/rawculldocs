@@ -6,7 +6,7 @@ tags = ["changelog", "version 3.5.2"]
 categories = ["changelog"]
 +++
 
-Dowmload from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
+Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 
 RawCull 3.5.2 follows [3.5.1]({{< relref "version-3.5.1.md" >}}). It adds **XMP sidecar support**: RawCull can exchange star ratings and rejects with Lightroom Classic, Capture One, DxO PhotoLab, and other XMP-aware editors. See [XMP Sidecars](/docs/xmp/) for the full workflow. Sharpness is now compared within each burst, and the close-up cards in Burst Review show the measurements behind each recommendation.
 
