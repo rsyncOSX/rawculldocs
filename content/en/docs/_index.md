@@ -7,7 +7,10 @@ lastmod: 2026-11-11
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
 
-RawCull requires **macOS 27 (Golden Gate)** and an **Apple Silicon Mac**. The main workflow in this guide is based on RawCull **3.4.5** (build **442**). See [Release Notes](/blog/releases/) for changes by version.
+{{% alert title="" color="warning" %}}
+RawCull requires **macOS 27 (Golden Gate)** and an **Apple Silicon Mac**.  Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
+{{% /alert %}}
+
 
 ## Install
 
