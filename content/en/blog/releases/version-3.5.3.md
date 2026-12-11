@@ -6,7 +6,7 @@ tags = ["changelog", "version 3.5.3"]
 categories = ["changelog"]
 +++
 
-{{% alert title="Release" color="warning" %}}
+{{% alert title="Released" color="warning" %}}
 Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 {{% /alert %}}
 
