@@ -8,6 +8,7 @@ RawCull changes, listed by publication date. Each entry begins with a short summ
 
 ## Recent Changes
 
+- [Version 3.5.4]({{< relref "version-3.5.4.md" >}}) In development, planned for release sometime after Christmas.
 - [Version 3.5.3]({{< relref "version-3.5.3.md" >}}) Aligns **Burst Review** with **AI Assessment**: browse buttons that skip reviewed and deferred bursts, Mark Reviewed moves to the next open burst, a shared title with matching burst numbers, a **burst map** showing where you are among all bursts, an AI assessment that can be continued after a cancel, and faster zoom and review screens.
 - [Version 3.5.2]({{< relref "version-3.5.2.md" >}}) Adds **XMP sidecar** export and import of ratings, and copying sidecars with tagged files. Sharpness is compared within each burst, and close-up cards show the evidence behind each burst recommendation.
 - [Version 3.5.1]({{< relref "version-3.5.1.md" >}}) Adds a **magnifier** and **focus overlays** to the Review photo, and marks where the AI and measured best frames differ in a burst.
