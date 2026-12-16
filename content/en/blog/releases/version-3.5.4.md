@@ -10,7 +10,7 @@ categories = ["changelog"]
 RawCull 3.5.4 is still in development. It is planned for release sometime after Christmas. These notes will be updated as the work continues.
 {{% /alert %}}
 
-RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
+RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and an optional, experimental setting measures sharpness **only inside the bird or animal**. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
 
 ## App Store changelog
 
@@ -27,6 +27,15 @@ Eye check
 People Ranking for groups
 - People Ranking now works with several people in a frame. Each frame is ranked by its least detailed face.
 - If the number of faces changes between frames, People Ranking stops and names the frame.
+
+Sharpness
+- Sharpness is scored at 1024 px or more, so near-equal frames in a burst no longer change places so easily. Catalogs scored before need scoring once more.
+- New, experimental and off by default: measure sharpness only inside the bird or animal. Needs the SAM 3 model. Frames that may be out of focus are marked Possibly soft; nothing is rejected.
+
+Burst Review
+- The B and 2 shortcuts rate the best one or two frames of a burst and no longer reject the others.
+- Reviewed and deferred marks are saved with the ratings and survive Delete Cache.
+- The recommended frame is now called Sharpest or Suggested, because that is what RawCull measures.
 
 Fixes
 - Combined Review retries a failed report selection more reliably.
@@ -47,6 +56,30 @@ Fixes
 - **People Ranking** moves frames where a face has closed eyes to the end. When it did, the button's help says how many frames moved. A frame whose eye state could not be found stays where its face detail puts it.
 - People Ranking no longer needs exactly one face per frame. Faces are matched from frame to frame by where they are. Each frame is scored by its least detailed face, compared with that face's best frame, so the frame where everyone holds up best comes first.
 - If the number of faces changes between frames, or a face can't be matched to the previous frame, People Ranking stops and names the frame.
+
+## Sharpness scoring
+
+- Sharpness is scored in a preview of **1024 px or more**. Earlier versions used 512 px by default, where near-equal frames in a burst easily changed places. Catalogs scored before need scoring once more.
+
+### Optional: measure only inside the bird or animal
+
+The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. A new setting measures only the animal itself, in the full-size preview:
+
+1. Install the **SAM 3** model in **Settings > AI**.
+2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
+3. Choose **Re-score**, or run the burst analysis again.
+
+- The setting is **experimental and off by default**. It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos.
+- The new score orders each burst and decides the suggested frame. A frame below half of its burst's sharpest is marked **Possibly soft**. That is a hint to take a look: RawCull does not reject anything, and the hint misses some soft frames and can mark a sharp one.
+- A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
+- If SAM 3 is missing or can't be used, the whole run uses the standard score, and a **Standard scores** notice says why.
+- The two kinds of score are never mixed. After you change the setting, older scores are shown as out of date until you score again.
+
+## Burst Review labels, actions and review marks
+
+- The recommended frame is marked **Sharpest** when it leads its burst clearly, and **Suggested** or **Check frame** when it doesn't. A burst with a clear winner is called **Clearly sharpest**. The old names, *Best* and *High confidence*, promised more than a sharpness measurement can.
+- In a **Clearly sharpest** burst, **B** gives the recommended frame three stars, and **2** also gives the second frame two. Both now leave the other frames as they are; before, they rejected the rest of the burst. **U** still undoes the last action.
+- **Reviewed** and **deferred** marks are saved with the ratings. They survive **Delete Cache** and reindexing, and they are no longer lost for catalogs with a very long folder path. A burst that gains or loses a frame is open again.
 
 ## Combined Review
 
@@ -71,6 +104,7 @@ Fixes
 - The burst grouping and semantic search code moved out of the similarity model into their own parts. Views are unchanged.
 - The performance benchmarks, real-photo tests and installed-model tests, including the Qwen real-model test, moved to a separate test project. The fast unit and Smoke tests stay with the app.
 - Each release build is tagged with its version and build number, and App Store uploads use the project's build number.
-- Added unit tests for the eye state and for People Ranking with several faces.
+- Added unit tests for the eye state, for People Ranking with several faces, and for sharpness inside the outline.
+- A burst analysis saved after a review decision now records the scoring settings its scores were made with, not the current ones.
 
-These notes cover the changes from the `v3.5.3` tag through the `v3.5.4-482` tag (RawCull 3.5.4, build 482).
+These notes cover the changes from the `v3.5.3` tag through the `v3.5.4-484` tag (RawCull 3.5.4, build 484).
