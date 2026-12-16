@@ -39,6 +39,7 @@ Burst Review
 
 Fixes
 - Combined Review retries a failed report selection more reliably.
+- Re-score in the grid now also updates the order and the suggested frame in your bursts.
 - A Combined Review run that fails early no longer marks the previous finished run as cancelled.
 - Hidden files, such as AppleDouble files, are skipped when scanning a catalog.
 - Caching and thumbnail loading are more dependable under memory pressure and when you switch catalogs quickly.
@@ -67,13 +68,18 @@ The standard score measures an area around the camera's autofocus point. When th
 
 1. Install the **SAM 3** model in **Settings > AI**.
 2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
-3. Choose **Re-score**, or run the burst analysis again.
+3. In the grid, choose **Re-score** with no photos selected. Bursts you have already analysed are ranked again with the new scores. Running the burst analysis again also works.
 
 - The setting is **experimental and off by default**. It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos.
 - The new score orders each burst and decides the suggested frame. A frame below half of its burst's sharpest is marked **Possibly soft**. That is a hint to take a look: RawCull does not reject anything, and the hint misses some soft frames and can mark a sharp one.
 - A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
 - If SAM 3 is missing or can't be used, the whole run uses the standard score, and a **Standard scores** notice says why.
 - The two kinds of score are never mixed. After you change the setting, older scores are shown as out of date until you score again.
+
+### Re-score updates the bursts
+
+- **Re-score** in the grid now also ranks the bursts you have already analysed. Before, they kept their old order and suggested frame until you reindexed the catalog. Ratings, review marks and frames you picked yourself are kept.
+- If you score only selected photos, a burst is ranked again only when all of its photos were scored. The other bursts keep their ranking.
 
 ## Burst Review labels, actions and review marks
 
@@ -105,6 +111,7 @@ The standard score measures an area around the camera's autofocus point. When th
 - The performance benchmarks, real-photo tests and installed-model tests, including the Qwen real-model test, moved to a separate test project. The fast unit and Smoke tests stay with the app.
 - Each release build is tagged with its version and build number, and App Store uploads use the project's build number.
 - Added unit tests for the eye state, for People Ranking with several faces, and for sharpness inside the outline.
+- Added tests that **Re-score** also ranks the analysed bursts again.
 - A burst analysis saved after a review decision now records the scoring settings its scores were made with, not the current ones.
 
-These notes cover the changes from the `v3.5.3` tag through the `v3.5.4-484` tag (RawCull 3.5.4, build 484).
+These notes cover the changes from the `v3.5.3` tag through the `v3.5.4-485` tag (RawCull 3.5.4, build 485).

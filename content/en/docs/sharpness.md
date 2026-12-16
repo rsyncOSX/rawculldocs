@@ -17,7 +17,7 @@ Sharpness scoring measures detail to help you decide which frame in a burst to k
 
 RawCull scores the selected photos, the photos shown by the current star filter, or the whole catalog. It adjusts the focus threshold for those photos and saves their scores and detected subject labels.
 
-Choose **Re-score** after changing scoring parameters. Canceling a run discards that run's results.
+Choose **Re-score** after changing scoring parameters. Bursts you have already analysed are then ranked again, and your ratings and review marks are kept. If you score only selected photos, a burst is ranked again only when all of its photos were scored. Canceling a run discards that run's results.
 
 ## How Sharpness Is Measured
 
@@ -47,7 +47,7 @@ The standard score measures an area around the camera's autofocus point. When th
 
 1. Install the **SAM 3** model in **Settings > AI**.
 2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
-3. Choose **Re-score**, or run the burst analysis again.
+3. Choose **Re-score** in the grid with no photos selected, or run the burst analysis again.
 
 What to expect:
 
