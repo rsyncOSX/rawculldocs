@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-12-11"
+lastmod = "2026-12-16"
 +++
 
 The **Burst Groups** view groups visually related frames into bursts and suggests strong candidates. It is the recommended way to cull a catalog. It shortens review while leaving the final choice to you.
@@ -35,7 +35,18 @@ The findings can be wrong, and the assessment never changes your ratings. Review
 
 Each burst can include a suggested pick and supporting sharpness or subject information. In the queue, select **Open burst** to inspect its filmstrip and rate frames, **Mark Reviewed** when you are done, or **Defer** to save it for later. From an open burst you can also open **Compare** for a closer view.
 
-Use **Set pick** to override the suggestion. One-click **Keep Best** rates the suggested frame 3 stars and rejects the other frames; **Keep Top Two** rates the first two candidates 3 and 2 stars and rejects the rest. Review the suggestion before applying either action.
+The suggested frame carries a badge that says how clear the lead is:
+
+| Badge | Meaning |
+|---|---|
+| Sharpest | It is clearly the sharpest frame. The burst is called **Clearly sharpest** |
+| Suggested | It leads, but not clearly, or another frame measured sharper |
+| Check frame | The frames are close, or there is too little to go on |
+| Possibly soft | Not the suggestion, but a frame that measured much softer than the sharpest. Shown only with [measuring inside the bird or animal](/docs/sharpness/#measure-only-inside-the-bird-or-animal) |
+
+The badges describe measured sharpness, not which photo is best. Pose, light, and timing are yours to judge.
+
+Use **Set pick** to override the suggestion. In a **Clearly sharpest** burst, with the burst groups shown in the grid, press `B` to give the suggested frame 3 stars, or `2` to give the first two frames 3 and 2 stars. The other frames keep their ratings; nothing is rejected. Press `U` to undo the last burst action.
 
 The main queues are:
 
@@ -47,7 +58,7 @@ The main queues are:
 | Completed | Bursts you marked reviewed |
 | Single images | Photos outside multi-frame bursts |
 
-Burst groups are cached for the catalog. Ratings and manual picks are saved with the rest of the culling data.
+Burst groups are cached for the catalog. Ratings and manual picks are saved with the rest of the culling data. So are your **Mark Reviewed** and **Defer** choices, which also survive **Delete Cache** and re-indexing. A burst that gains or loses a frame is open again.
 
 For a closer look at a few candidates, select them in Grid View and open [AI Analysis](/docs/ai/).
 
@@ -57,7 +68,7 @@ Open **Close-ups** in Burst Review to inspect the active frame. Command-click fr
 
 Choose an area to inspect or use the recorded autofocus point when available. The **JPG** and **RAW** source picker applies to both the main burst preview and the close-ups. The picker reads **RAW 9** when every relevant frame supports it. In a mixed selection, each crop identifies the decoder it used.
 
-Each close-up card in a burst shows why the burst recommendation came out as it did. A badge marks the **Recommended** frame with its confidence, the **Second best** frame, or **Your pick** after you choose a different winner. Four short rows show the frame's sharpness compared with the sharpest frame in the burst, its place in the burst, its Best Frame score, and whether the camera recorded an AF point. A line below says which preview the scores came from. The recommended and second-best cards add a short **Why**: how far ahead the frame is, one caution, and a reminder that sharpness is measured around the AF point (or on the main subject), not on the area you chose in the close-up. Hover over a row for details.
+Each close-up card in a burst shows why the burst recommendation came out as it did. A badge marks the **Recommended** frame with its confidence, the **Ranked second** frame, or **Your pick** after you choose a different winner. Four short rows show the frame's sharpness compared with the sharpest frame in the burst, its place in the burst, its ranking score, and whether the camera recorded an AF point. A line below says which preview the scores came from. The recommended and second-ranked cards add a short **Why**: how far ahead the frame is, one caution, and a reminder that sharpness is measured around the AF point (or on the main subject, or inside the animal's outline), not on the area you chose in the close-up. Hover over a row for details.
 
 When a value cannot be compared fairly, for example because a pinned reference comes from another burst, the card shows *Not comparable* and says why instead of a misleading number.
 
@@ -65,9 +76,9 @@ The panel can detect human faces and, where supported, show experimental animal 
 
 ### Try People Ranking
 
-With **Best Frame** order active, choose **Apply People Ranking** for a burst showing the same person. RawCull checks the entire burst for at least two frames, one measurable face per frame, matching embedded-preview dimensions, and comparable face sizes. If a check fails, the existing order stays in place and RawCull explains why.
+With **Ranking** order active, choose **Apply People Ranking** for a burst showing the same person or group. RawCull checks the entire burst for at least two frames, the same measurable faces in every frame, matching embedded-preview dimensions, and comparable face sizes. If a check fails, the existing order stays in place and RawCull explains why.
 
-Face detail can move either of the first two Best Frame candidates to the top. **Most face detail** marks the highest face-detail measurement across the burst and can appear on another frame. People Ranking changes the displayed order. Choose **Restore Best Frame Order** to return to the baseline.
+Face detail can move either of the first two ranked candidates to the top. In a group, each frame counts by its least detailed face. Frames where a face has closed eyes move last. **Most face detail** marks the highest face-detail measurement across the burst and can appear on another frame. People Ranking changes the displayed order. Choose **Restore Ranked Order** to return to the baseline.
 
 ## Semantic Search
 

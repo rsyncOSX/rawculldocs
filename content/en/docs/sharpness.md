@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 20
 tags = ["sharpness"]
 categories = ["user doc"]
-lastmod = "2026-12-06"
+lastmod = "2026-12-16"
 +++
 
 Sharpness scoring measures detail to help you decide which frame in a burst to keep.
@@ -26,7 +26,7 @@ The score is a **focus ratio** from 0 to 1: how much fine detail an extra blur r
 The score is only comparable between frames of the same scene, so RawCull compares it within a burst:
 
 - **Burst views** order each burst's frames by sharpness. The grid and the loupe view sort by name or by similarity, never by sharpness.
-- **Sharpness** in the info panel's Culling section shows the frame's score relative to the sharpest frame in its burst, for example `Good · 78 % of burst best`. In a burst where every frame is soft, the best of them still reads as sharp. Frames outside a burst show the measured value.
+- **Sharpness** in the info panel's Culling section shows the frame's score relative to the sharpest frame in its burst, for example `Good · 78 % of burst’s sharpest`. In a burst where every frame is soft, the best of them still reads as sharp. Frames outside a burst show the measured value.
 - The **recommended frame** in each burst and the sharpness badges use the same score.
 
 A featureless subject area, such as fog or plain sky, has no measurable focus, and its frames score 0.
@@ -36,6 +36,27 @@ A featureless subject area, such as fog or plain sky, has no measurable focus, a
 For normal culling, use **Fast** quality with **Embedded Preview**. Use **Balanced** or **High Precision** when fine detail matters, and **RAW Demosaic** only for slower final checks when the installed macOS decoder supports the file.
 
 The parameter sheet also controls thumbnail size, border exclusion, subject classification, and how strongly the detected subject affects the score. Larger images and developing RAW data take longer.
+
+Sharpness is scored in a preview of 1024 px or more. Versions before 3.5.4 used 512 px by default, so catalogs scored earlier need scoring once more.
+
+## Measure Only Inside the Bird or Animal
+
+*Experimental, from version 3.5.4. Off by default.*
+
+The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. This option measures only the animal itself, in the full-size preview.
+
+1. Install the **SAM 3** model in **Settings > AI**.
+2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
+3. Choose **Re-score**, or run the burst analysis again.
+
+What to expect:
+
+- It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos.
+- The new score orders each burst and decides the suggested frame. The quality, source, thumbnail size, and weighting settings do not affect it.
+- A frame below half of its burst's sharpest is marked **Possibly soft**. Take a closer look at it. RawCull rejects nothing, and the mark misses some soft frames and can appear on a sharp one.
+- A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
+- If SAM 3 is missing or cannot be used, the whole run uses the standard score. A **Standard scores** notice next to the scoring button says why.
+- The two kinds of score are never mixed. After you change the option, older scores show as out of date until you score again.
 
 ## Good Practice
 
