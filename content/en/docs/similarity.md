@@ -31,6 +31,23 @@ The **AI assessment** panel on the Burst Groups overview checks the recommended 
 
 The findings can be wrong, and the assessment never changes your ratings. Review them before you decide.
 
+## Check for Soft Frames
+
+*From version 3.5.4. Needs the **SAM 3** model from **Settings > AI**.*
+
+The check points out frames that may be out of focus. It measures sharpness inside the bird or animal, so a sharp background cannot hide a soft subject. It takes about 2–3 seconds per photo on an M4 Mac.
+
+**In an open burst,** choose **Check for Soft Frames** or press `C`. Possibly soft frames get a **Possibly soft** mark in the filmstrip. Press `V` to go to the next one. A line above the image shows how the frame compares with the burst's sharpest and where it was measured. Leaving the burst stops the check; frames already measured are kept.
+
+**For many bursts,** use the **Soft-frame check** card on the Burst Groups overview:
+
+- **Check Closest Calls** checks only the bursts where the analysis is unsure between two frames.
+- **Check All Bursts** checks every burst.
+
+Both skip bursts you have already checked or decided on. You can open and rate bursts while the check runs. After **Cancel**, choose **Continue** to check the rest.
+
+The check never rates, rejects, or moves a photo, and the suggested frame stays the same. It misses some soft frames and can mark a sharp one, so look before you decide. Be extra careful with a frame measured over the whole frame: no animal was found in it.
+
 ## Review Bursts
 
 Each burst can include a suggested pick and supporting sharpness or subject information. In the queue, select **Open burst** to inspect its filmstrip and rate frames, **Mark Reviewed** when you are done, or **Defer** to save it for later. From an open burst you can also open **Compare** for a closer view.
@@ -42,7 +59,7 @@ The suggested frame carries a badge that says how clear the lead is:
 | Sharpest | It is clearly the sharpest frame. The burst is called **Clearly sharpest** |
 | Suggested | It leads, but not clearly, or another frame measured sharper |
 | Check frame | The frames are close, or there is too little to go on |
-| Possibly soft | Not the suggestion, but a frame that measured much softer than the sharpest. Shown only with [measuring inside the bird or animal](/docs/sharpness/#measure-only-inside-the-bird-or-animal) |
+| Possibly soft | Not the suggestion, but a frame that measured much softer than the sharpest. Shown after [Check for Soft Frames](#check-for-soft-frames), or with [measuring inside the bird or animal](/docs/sharpness/#measure-only-inside-the-bird-or-animal) |
 
 The badges describe measured sharpness, not which photo is best. Pose, light, and timing are yours to judge.
 

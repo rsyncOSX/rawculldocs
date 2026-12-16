@@ -45,6 +45,8 @@ Sharpness is scored in a preview of 1024 px or more. Versions before 3.5.4 used 
 
 The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. This option measures only the animal itself, in the full-size preview.
 
+To look for soft frames in some bursts only, use [Check for Soft Frames](/docs/similarity/#check-for-soft-frames) instead. It works without this option and keeps your scores.
+
 1. Install the **SAM 3** model in **Settings > AI**.
 2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
 3. Choose **Re-score** in the grid with no photos selected, or run the burst analysis again.
