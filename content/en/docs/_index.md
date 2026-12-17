@@ -2,7 +2,7 @@
 title: RawCull
 linkTitle: Documentation
 menu: { main: { weight: 20 } }
-lastmod: 2026-11-11
+lastmod: 2026-12-17
 ---
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
@@ -19,11 +19,13 @@ The recommended way to cull is the **Burst Groups** view. Scan the catalog once,
 
 Select **Add Catalog** and choose a folder of RAW files. The photos open in **Loupe** view.
 
+From version 3.5.4, the **next-step bar** at the top of the window names each of the steps below. Press its button or `Command-Return` to go on. See [Follow the Next Step](/docs/culling/#follow-the-next-step).
+
 ![A catalog of RAW files open in Loupe view](/images/quickstart/1-catalog-loupe.jpg)
 
 ### 2. Scan the catalog for bursts
 
-Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores sharpness, indexes the photos, and groups visually similar frames into bursts. The **Review data** panel shows the progress of each step.
+Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores sharpness, indexes the photos, and groups visually similar frames into bursts. The **Review data** panel shows the progress of each step. Select **Cancel** to stop; the next try reuses the photos already compared.
 
 ![Burst Groups before the scan, with the Find Burst Groups button](/images/quickstart/2-burst-groups-find.png)
 
@@ -31,7 +33,7 @@ Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores 
 
 When the scan finishes, the overview shows how many bursts need review. Choose one of two ways forward:
 
-- **Walk through the bursts yourself.** Select **Open Review Queue** or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
+- **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
 - **Run AI assessment first.** Select **Assess Closest Calls** to check only the bursts where the recommended and alternate frames are close, or **Assess All Bursts** to check every burst. The assessment uses the local Qwen model. It can be wrong and never changes your ratings, so review its findings before you decide.
 
 ![Burst Groups after the scan, with the review queue and AI assessment](/images/quickstart/3-burst-groups-ready.png)
@@ -42,7 +44,7 @@ Press `P` to keep, `X` to reject, or `2`–`5` to rate a photo. Photos that are 
 
 ### 4. Copy your picks
 
-Select **Copy**, choose all rated photos or a minimum rating from 2 to 5, and choose your editing folder. Check the **Dry run** result before copying.
+Select **Copy Keepers** in the next-step bar, or **File > Copy Keepers**. Choose all keepers (marked with `P` or rated 2 stars or more) or a minimum rating from 2 to 5, and choose your editing folder. Check the **Dry run** result before copying.
 
 Ratings, sharpness results, burst groups, and catalog state are saved automatically on your Mac. **Loupe**, **Grid**, and **AI Analysis** are still available when you want to review photos one at a time. See [Similarity, Bursts, and Search](/docs/similarity/) and [AI Analysis](/docs/ai/) for details.
 

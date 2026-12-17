@@ -5,10 +5,28 @@ date = "2026-07-15"
 weight = 10
 tags = ["culling"]
 categories = ["user doc"]
-lastmod = "2026-11-11"
+lastmod = "2026-12-17"
 +++
 
 RawCull records decisions without changing source photos. Add a folder as a catalog, then use **Loupe** to review one photograph at a time or **Grid** to work with many photographs.
+
+## Follow the Next Step
+
+*From version 3.5.4.*
+
+The bar above every main view names the next thing to do, with one main button. Press the button or `Command-Return`.
+
+| Stage | What the bar offers |
+|---|---|
+| Prepare | Add a catalog, then find burst groups |
+| Review | Open bursts first, then bursts saved for later, then single images |
+| Finish | Copy your keepers, or export ratings to XMP |
+
+You can skip the bursts saved for later and the single images. RawCull remembers what you skipped and copied after you quit.
+
+Keepers are photos marked with `P` or rated 2 stars or more.
+
+You don't have to follow the bar; every view works as before. Hide it with its close button, and bring it back with **View > Show Next Step**.
 
 ## Rate and Navigate
 
@@ -39,7 +57,7 @@ Useful viewer keys are `+`/`-` for zoom, `J` for embedded JPG, `R` for developed
 
 ## Copy Selected RAW Files
 
-Choose **Copy**, select a destination, and copy either all rated files or files at or above a rating from 2 to 5. **Dry run** is enabled initially so you can check the result before copying.
+Choose **Copy Keepers** in the next-step bar, or **File > Copy Keepers** (called **Copy Tagged Files** before version 3.5.4). Select a destination, and copy either all keepers, marked with `P` or rated 2 stars or more, or only files at or above a rating from 2 to 5. **Dry run** is enabled initially so you can check the result before copying.
 
 RawCull uses the system’s rsync tool to copy files. It keeps the originals and leaves newer files in the destination folder alone.
 

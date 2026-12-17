@@ -5,12 +5,12 @@ date = "2026-07-15"
 weight = 90
 tags = ["memory", "cache", "performance"]
 categories = ["user doc"]
-lastmod = "2026-10-25"
+lastmod = "2026-12-17"
 +++
 
 RawCull saves copies of previews in a cache so catalogs reopen and scroll faster.
 
-RawCull keeps previews and thumbnails in memory while you work. It also saves thumbnails and full-size JPG previews on disk, including previews made from RAW data. If a cached image is missing, RawCull makes it again from the original file.
+RawCull keeps previews and thumbnails in memory while you work. It also saves thumbnails and full-size JPG previews on disk, including previews made from RAW data. If a cached image is missing, RawCull makes it again from the original file. Thumbnails and full-size previews not used for 30 days are removed from the disk when RawCull starts.
 
 Select **Cache JPGs** in Loupe view to prepare missing full-size embedded previews for the current catalog. This can make later zooming and comparison more responsive.
 

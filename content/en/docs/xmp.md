@@ -7,7 +7,7 @@ date = "2026-12-06"
 weight = 12
 tags = ["XMP", "culling", "ratings"]
 categories = ["user doc"]
-lastmod = "2026-12-06"
+lastmod = "2026-12-17"
 +++
 
 {{% alert title="Coming in the next version" color="info" %}}
@@ -62,14 +62,14 @@ You can also choose **File > Import Ratings from XMP…** (`Shift-Command-I`) at
 
 RawCull remembers the ratings from the last exchange. If a photo's rating was changed both in RawCull and in its sidecar since then, the photo is marked as a conflict. For each conflict, choose to keep RawCull's rating, keep the sidecar's rating, or skip the file. Skipped files are left unchanged on both sides.
 
-### Copy Tagged Files
+### Copy Keepers
 
 The **Copy** sheet has an **XMP Sidecars** section:
 
 - **Copy XMP sidecars with the RAW files** copies each file's sidecar along with it.
 - **Write changed ratings to sidecars before copying** exports ratings for the selected files first, so the copies carry your latest decisions.
 
-Writing is skipped during a dry run. If a sidecar has a conflict or is newer than RawCull's rating, Copy stops before anything is written or copied and offers to open **Export Ratings to XMP…** so you can decide.
+Writing is skipped during a dry run. If a sidecar has a conflict or is newer than RawCull's rating, Copy stops before anything is written or copied and offers to open **Export Ratings to XMP…** so you can decide. If a sidecar can't be written, Copy stops and names the files; choose **Copy Anyway** to copy the photos with their sidecars as they are.
 
 ## Why XMP Support Is Useful
 

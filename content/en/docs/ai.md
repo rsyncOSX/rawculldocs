@@ -3,7 +3,7 @@ author = "Thomas Evensen"
 title = "AI Analysis"
 description = "Set up RawCull’s local AI models, choose a Review preset, and enable fast CLIP similarity."
 date = "2026-11-24"
-lastmod = "2026-11-24"
+lastmod = "2026-12-17"
 weight = 50
 tags = ["ai", "review", "clip"]
 categories = ["user doc"]
@@ -28,8 +28,8 @@ status.
 
 ## Choose a Review button
 
-Select or tag the photos you want to inspect, then open **Review** in the
-toolbar. Choose one of the three presets.
+Select or tag the photos you want to inspect, then open **AI Review** in the
+toolbar (called **Review** before version 3.5.4). Choose one of the three presets.
 
 | Button | When to use it |
 | --- | --- |

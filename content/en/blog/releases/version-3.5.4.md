@@ -10,14 +10,23 @@ categories = ["changelog"]
 RawCull 3.5.4 is still in development. It is planned for release sometime after Christmas. These notes will be updated as the work continues.
 {{% /alert %}}
 
-RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and an optional, experimental setting measures sharpness **only inside the bird or animal**. A new **soft-frame check** uses the same measurement to point out possibly soft frames in one burst or in many. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
+RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and an optional, experimental setting measures sharpness **only inside the bird or animal**. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** uses the same measurement to point out possibly soft frames in one burst or in many. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
 
 ## App Store changelog
 
 The **What's New** text for App Store Connect:
 
 ```text
-RawCull 3.5.4 is a follow-up to 3.5.3. Burst Review now checks for closed eyes, and People Ranking works for group photos.
+RawCull 3.5.4 is a follow-up to 3.5.3. Burst Review now checks for closed eyes, and People Ranking works for group photos. A new bar shows what to do next.
+
+Next step
+- A bar at the top of the window names the next step, from adding a catalog to copying your picks. Press its button or Command-Return.
+- After the last burst it takes you to bursts you skipped or saved for later, then to single images and copying.
+- Finished copies and skipped steps are remembered after you quit. Hide the bar with View > Show Next Step.
+
+Finding burst groups
+- You can cancel while RawCull prepares your photos. The next try reuses the photos already compared.
+- Cancelling a re-index brings back your earlier groups.
 
 Eye check
 - The Close-ups panel shows whether the eyes of each face are open, closed or unclear.
@@ -41,14 +50,46 @@ Burst Review
 - The B and 2 shortcuts rate the best one or two frames of a burst and no longer reject the others.
 - Reviewed and deferred marks are saved with the ratings and survive Delete Cache.
 - The recommended frame is now called Sharpest or Suggested, because that is what RawCull measures.
+- The two Review buttons in the toolbar are now called Burst Queue and AI Review.
+
+Copying
+- Copy Tagged Files is now Copy Keepers, and also copies photos marked with P.
 
 Fixes
+- Rating one single image no longer marks all of them as reviewed.
+- Copying stops if ratings can't be written to XMP sidecars, with Copy Anyway to go on.
+- If the saved ratings are damaged, you can restore the backup.
 - Combined Review retries a failed report selection more reliably.
 - Re-score in the grid now also updates the order and the suggested frame in your bursts.
 - A Combined Review run that fails early no longer marks the previous finished run as cancelled.
 - Hidden files, such as AppleDouble files, are skipped when scanning a catalog.
 - Caching and thumbnail loading are more dependable under memory pressure and when you switch catalogs quickly.
 ```
+
+## A bar that shows the next step
+
+A bar above every main view names the next thing to do, with one main button. It follows three stages: **Prepare**, **Review** and **Finish**.
+
+- It leads from **Add Catalog** and **Find Burst Groups** through the bursts, the bursts you saved for later and the single images, to **Copy Keepers**. Press the button or `Command-Return`.
+- In an open burst, **Mark Reviewed** and the new **Save for Later** are in the bar. Both open the next open burst. After the last one, RawCull starts over from the first burst you skipped, so none are missed.
+- You can skip the saved bursts and the single images. The bar asks again when there are more of them than when you skipped.
+- Keepers are photos marked with `P` or rated **2 stars or more**. The bar counts the same photos that **Copy Keepers** copies.
+- Finished copies and skipped steps are saved with the ratings, so a finished catalog is still finished when you open it again. A dry run doesn't count. If you rate more photos, or copied while bursts were left to review, the bar goes on from there.
+- Hide the bar with its close button, and bring it back with **View > Show Next Step**. While it is hidden, Burst Groups shows the **Next up** card instead.
+
+### Other changes to the workflow
+
+- The two **Review** buttons in the toolbar are now called **Burst Queue** and **AI Review**. Disabled toolbar buttons say what is missing.
+- An empty burst list says that it is empty, instead of showing a blank page.
+- Before any catalog is added, the window has an **Add Catalog** button.
+- Finding burst groups for the first time no longer asks about a full re-index.
+
+## Cancel and continue burst preparation
+
+- **Cancel** in the next-step bar stops **Find Burst Groups** or **Re-index Catalog** while it runs. Your ratings and review marks are kept.
+- **Find Burst Groups** now reuses photos that are already compared. Photos are saved 64 at a time, so after a cancel it continues close to where it stopped. A photo whose file has changed is compared again.
+- Sharpness scoring starts over after a cancel.
+- Cancelling **Re-index Catalog** brings back the earlier burst groups. If you changed the scoring settings before the re-index, you may need to find the groups again. Re-index still compares every photo.
 
 ## Check for closed eyes in Burst Review
 
@@ -110,6 +151,16 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - The recommended frame is marked **Sharpest** when it leads its burst clearly, and **Suggested** or **Check frame** when it doesn't. A burst with a clear winner is called **Clearly sharpest**. The old names, *Best* and *High confidence*, promised more than a sharpness measurement can.
 - In a **Clearly sharpest** burst, **B** gives the recommended frame three stars, and **2** also gives the second frame two. Both now leave the other frames as they are; before, they rejected the rest of the burst. **U** still undoes the last action.
 - **Reviewed** and **deferred** marks are saved with the ratings. They survive **Delete Cache** and reindexing, and they are no longer lost for catalogs with a very long folder path. A burst that gains or loses a frame is open again.
+- Rating one photo in **Single images** no longer marks all single images as reviewed.
+- Rating a frame in a burst keeps a decision you already made: an applied decision, your own pick or a deferral.
+- The frame you picked yourself now takes first place when you keep the top two.
+
+## Ratings and copying
+
+- **Copy Tagged Files** is now called **Copy Keepers**, and it also copies photos marked with `P`. Before, only photos with 2 stars or more were copied. To copy by stars only, choose **By minimum rating**.
+- If the saved culling data is damaged, RawCull offers **Restore Backup**. If you reset instead, a copy of the backup is kept.
+- Copy stops when ratings could not be written to the XMP sidecars, and says which files failed. Choose **Copy Anyway** to go on without them.
+- File names with spaces are handled correctly in the copy result.
 
 ## Burst Groups
 
@@ -123,6 +174,7 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - A file that is changed while a run is in progress is now detected.
 - A subject mask that can't be saved fails the stage, and a saved subject without its mask is no longer accepted when a run is resumed.
 - A saved record that can't be read is replaced instead of blocking later saves. Saved runs that can't be read are logged instead of dropped silently.
+- Comparison text is checked by whole words, so a word such as "gazelle" is no longer rejected.
 - A stage that fails because its source is missing is now reported as such, not as incompatible.
 
 ## Caching and scanning
@@ -132,6 +184,11 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - When you switch catalogs quickly, a thumbnail preload that is no longer needed stops, and the new one waits for it to finish first.
 - Memory-pressure warnings lower the cache limits to a minimum instead of toward zero, which the cache treats as unlimited.
 - Disk cache cleanup deletes only files that the cache itself created.
+- Thumbnails and full-size JPGs that have not been used for 30 days are removed from the disk cache when RawCull starts.
+- Extended-range images get a thumbnail in the grid.
+- Cancelling a JPG export or **Cache JPGs** right after starting it now works.
+- Downloaded AI model files are checked against known checksums, and files that don't match are removed. The Qwen model is unloaded when it is idle or memory is low.
+- Damaged records from the MCP server no longer block new requests.
 - Settings are read only after the saved settings have loaded.
 
 ## Under the hood
@@ -140,8 +197,8 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - The performance benchmarks, real-photo tests and installed-model tests, including the Qwen real-model test, moved to a separate test project. The fast unit and Smoke tests stay with the app.
 - Each release build is tagged with its version and build number, and App Store uploads use the project's build number.
 - Added unit tests for the eye state, for People Ranking with several faces, and for sharpness inside the outline.
-- Added unit tests for the soft-frame check.
+- Added unit tests for the soft-frame check, the next-step bar, and cancelling and continuing burst preparation.
 - Added tests that **Re-score** also ranks the analysed bursts again.
 - A burst analysis saved after a review decision now records the scoring settings its scores were made with, not the current ones.
 
-These notes cover the changes from the `v3.5.3` tag through the `v3.5.4-486` tag (RawCull 3.5.4, build 486).
+These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 487.

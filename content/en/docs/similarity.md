@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-12-16"
+lastmod = "2026-12-17"
 +++
 
 The **Burst Groups** view groups visually related frames into bursts and suggests strong candidates. It is the recommended way to cull a catalog. It shortens review while leaving the final choice to you.
@@ -16,9 +16,11 @@ RawCull can use DataComp CLIP or Apple Vision for visual grouping. Install and e
 
 1. Open the **Burst Groups** view.
 2. Select **Find Burst Groups**.
-3. When the scan finishes, select **Open Review Queue** or **Needs review**.
+3. When the scan finishes, select **Review Next Burst** in the [next-step bar](/docs/culling/#follow-the-next-step), or **Needs review**.
 
 RawCull scores sharpness, indexes the photos, and groups them as needed. The **Review data** panel on the overview shows the progress of each step: Sharpness, CLIP index, Subject evidence, and Burst groups. Choose **Re-index** after changing the catalog or updating the CLIP model.
+
+To stop the scan, select **Cancel** in the next-step bar. Ratings and review marks are kept. **Find Burst Groups** reuses the photos already compared, so it continues close to where it stopped, but sharpness scoring starts over. **Re-index** compares every photo again; if you cancel it, your earlier burst groups come back.
 
 Lower the similarity slider to group only very similar photos. Raise it to include more related frames.
 
@@ -50,7 +52,7 @@ The check never rates, rejects, or moves a photo, and the suggested frame stays 
 
 ## Review Bursts
 
-Each burst can include a suggested pick and supporting sharpness or subject information. In the queue, select **Open burst** to inspect its filmstrip and rate frames, **Mark Reviewed** when you are done, or **Defer** to save it for later. From an open burst you can also open **Compare** for a closer view.
+Each burst can include a suggested pick and supporting sharpness or subject information. In the queue, select **Open burst** to inspect its filmstrip and rate frames, **Mark Reviewed** when you are done, or **Defer** to save it for later. In an open burst, **Mark Reviewed** and **Save for Later** are in the next-step bar, and both open the next open burst. From an open burst you can also open **Compare** for a closer view.
 
 The suggested frame carries a badge that says how clear the lead is:
 
