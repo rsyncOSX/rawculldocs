@@ -1,6 +1,6 @@
 # RawCull Documentation
 
-Source for the [RawCull website](https://techrawcull.netlify.app/), built with Hugo and the Docsy theme.
+Source for the [RawCull website](https://rawcull.netlify.app/), built with Hugo and the Docsy theme.
 
 ## Content Layout
 
