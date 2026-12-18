@@ -5,12 +5,14 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-12-17"
+lastmod = "2026-12-18"
 +++
 
 The **Burst Groups** view groups visually related frames into bursts and suggests strong candidates. It is the recommended way to cull a catalog. It shortens review while leaving the final choice to you.
 
 RawCull can use DataComp CLIP or Apple Vision for visual grouping. Install and enable DataComp CLIP in **Settings > AI** to index a catalog for semantic search.
+
+From version 3.5.4, the **?** buttons beside the controls open [RawCull Help](/docs/#get-help-in-the-app) at the matching topic.
 
 ## Find Burst Groups
 
@@ -24,14 +26,31 @@ To stop the scan, select **Cancel** in the next-step bar. Ratings and review mar
 
 Lower the similarity slider to group only very similar photos. Raise it to include more related frames.
 
-## AI Assessment
+## Burst Checks
 
-The **AI assessment** panel on the Burst Groups overview checks the recommended and alternate frame of each burst with the local Qwen model. It is available when the burst lists are ready.
+*From version 3.5.4. Earlier versions have an **AI assessment** panel instead.*
 
-- **Assess Closest Calls** checks only the bursts where the analysis is unsure between the two frames.
-- **Assess All Bursts** checks every burst.
+The **Burst checks** panel on the Burst Groups overview shows which checks the bursts have had and runs the ones you choose. No check changes your ratings.
 
-The findings can be wrong, and the assessment never changes your ratings. Review them before you decide.
+| Check | What it does | What it changes |
+|---|---|---|
+| **Sharpness ranking** | Puts the sharpest frame first. It comes from sharpness scoring, so there is nothing to turn on here. | Affects the suggested frame |
+| **Soft frames** | Marks frames where the bird or animal looks soft. Needs the **SAM 3** model. | Only adds marks |
+| **AI comments** | Scores and describes the best two frames in each burst with the local Qwen model, which looks at the whole photo. | Only adds comments |
+
+Each row also says whether the check uses [Subject Outline](/docs/sharpness/#measure-only-inside-the-bird-or-animal), and whether it is done, will run, or is not available.
+
+To run checks when the burst lists are ready:
+
+1. Turn on **Soft frames**, **AI comments**, or both. Soft frames needs no new run if scoring used Subject Outline.
+2. Choose **All bursts**, or **Only close calls** to check only the bursts where the ranking is unsure between two frames. That is faster. Reviewed bursts are skipped.
+3. Select the run button. It names what it starts, for example **Run Soft Frames and AI Comments**. The line below it shows the number of photos and, when known, about how long it takes.
+
+Soft frames run first, then AI comments. The burst lists are available again when the run finishes or is cancelled. After **Cancel**, finished bursts are kept, and **Continue** checks the rest. An AI comments run can be continued until you quit RawCull.
+
+When the run is finished, select **View Results** to read the AI comments, or **Run More Checks** to choose again. In an open burst, **View AI Assessment** opens the comments for that burst. Comments can be wrong, so review them before you decide.
+
+AI comments are saved on your Mac for each catalog and come back when you open the catalog again. A new run first deletes all earlier AI comments for that catalog, also when you choose **Only close calls**. RawCull asks before it does. **Delete Cache** in **Settings > Cache** deletes the AI comments for every catalog.
 
 ## Check for Soft Frames
 
@@ -41,12 +60,7 @@ The check points out frames that may be out of focus. It measures sharpness insi
 
 **In an open burst,** choose **Check for Soft Frames** or press `C`. Possibly soft frames get a **Possibly soft** mark in the filmstrip. Press `V` to go to the next one. A line above the image shows how the frame compares with the burst's sharpest and where it was measured. Leaving the burst stops the check; frames already measured are kept.
 
-**For many bursts,** use the **Soft-frame check** card on the Burst Groups overview:
-
-- **Check Closest Calls** checks only the bursts where the analysis is unsure between two frames.
-- **Check All Bursts** checks every burst.
-
-Both skip bursts you have already checked or decided on. You can open and rate bursts while the check runs. After **Cancel**, choose **Continue** to check the rest.
+**For many bursts,** turn on **Soft frames** in [Burst checks](#burst-checks) on the Burst Groups overview. Bursts you have already checked or reviewed are skipped.
 
 The check never rates, rejects, or moves a photo, and the suggested frame stays the same. It misses some soft frames and can mark a sharp one, so look before you decide. Be extra careful with a frame measured over the whole frame: no animal was found in it.
 

@@ -3,7 +3,7 @@ author = "Thomas Evensen"
 title = "AI Analysis"
 description = "Set up RawCull’s local AI models, choose a Review preset, and enable fast CLIP similarity."
 date = "2026-11-24"
-lastmod = "2026-12-17"
+lastmod = "2026-12-18"
 weight = 50
 tags = ["ai", "review", "clip"]
 categories = ["user doc"]
@@ -19,6 +19,10 @@ On an Apple Silicon Mac running macOS 27 (Golden Gate), open **Settings → AI**
 Choose **Download AI Models** to install the models you want to use. The AI
 settings show which models are available. Use **Check Again** to refresh their
 status.
+
+From version 3.5.4, [RawCull Help](/docs/#get-help-in-the-app) shows which models
+each control uses and which are available on your Mac. Choose
+**Help > RawCull Help**, or the **?** button beside the controls.
 
 | Model | What it does |
 | --- | --- |
@@ -52,6 +56,13 @@ This is the recommended setting for catalog similarity. It also enables
 search by description after indexing. Open **Similarity** and choose
 **Re-index** if you already indexed the catalog with another model or with
 Apple Vision. See [Similarity, Bursts, and Search](/docs/similarity/).
+
+## Run AI comments on bursts
+
+To have Qwen score and describe the best two frames in each burst, turn on
+**AI comments** in the **Burst checks** panel in Burst Groups. The comments are
+saved on your Mac for each catalog. See
+[Burst Checks](/docs/similarity/#burst-checks).
 
 For Qwen photo assessments requested from Codex, see
 [Model Context Protocol (MCP)](/docs/mcp/#assess-photos-from-a-completed-job).

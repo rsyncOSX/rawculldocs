@@ -13,7 +13,7 @@ RawCull requires **macOS 27 (Golden Gate)** and an **Apple Silicon Mac**.  Downl
 
 ## Quick Start
 
-The recommended way to cull is the **Burst Groups** view. Scan the catalog once, then work through the bursts yourself or let AI assessment check them first.
+The recommended way to cull is the **Burst Groups** view. Scan the catalog once, then work through the bursts yourself or run burst checks first.
 
 ### 1. Add a catalog
 
@@ -36,9 +36,9 @@ Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores 
 When the scan finishes, the overview shows how many bursts need review. Choose one of two ways forward:
 
 - **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
-- **Run AI assessment first.** Select **Assess Closest Calls** to check only the bursts where the recommended and alternate frames are close, or **Assess All Bursts** to check every burst. The assessment uses the local Qwen model. It can be wrong and never changes your ratings, so review its findings before you decide.
+- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
 
-![Burst Groups after the scan, with the review queue and AI assessment](/images/quickstart/3-burst-groups-ready.png)
+![Burst Groups after the scan, in a version before 3.5.4](/images/quickstart/3-burst-groups-ready.png)
 
 ![The Needs Review queue, with the suggested best frame marked in each burst](/images/quickstart/4-burst-review-queue.jpg)
 
@@ -54,7 +54,7 @@ Ratings, sharpness results, burst groups, and catalog state are saved automatica
 
 | View | Purpose |
 |---|---|
-| Burst Groups | Recommended starting point. Find bursts, review the suggested frames, and run AI assessment |
+| Burst Groups | Recommended starting point. Find bursts, review the suggested frames, and run burst checks |
 | Loupe | Browse a list and inspect one photo at a time |
 | Grid | Rate, filter, and select many thumbnails |
 | Semantic Search | Find locally indexed photos using a written description |
@@ -62,6 +62,12 @@ Ratings, sharpness results, burst groups, and catalog state are saved automatica
 | Combined Review | Compare 1–8 finalists using the full photo, close-ups, and AI results. Enable it in AI settings. |
 | Rated | Show photos with saved culling data |
 | Compare | Inspect up to four selected photos closely |
+
+## Get Help in the App
+
+From version 3.5.4, choose **Help > RawCull Help** or press `Command-?`. Help opens at the topic for the current view, and follows the main window until you choose another topic. Turn on **Follow Current View** to go back to following it.
+
+The **?** buttons beside the controls open Help at the topic for those controls. Each topic says which AI models a control uses, whether they are available on your Mac, and what happens without them. Choose **Read more in the online guide** to come back here.
 
 ## Supported Files
 
