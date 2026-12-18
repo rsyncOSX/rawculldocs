@@ -2,6 +2,7 @@
 author = "Thomas Evensen"
 title = "Version 3.5.4"
 date = "2026-12-14"
+lastmod = "2026-12-18"
 tags = ["changelog", "version 3.5.4"]
 categories = ["changelog"]
 +++
@@ -10,7 +11,7 @@ categories = ["changelog"]
 RawCull 3.5.4 is still in development. It is planned for release sometime after Christmas. These notes will be updated as the work continues.
 {{% /alert %}}
 
-RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and the optional **Subject Outline** setting measures sharpness **only inside the bird or animal**. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** uses the same measurement to point out possibly soft frames in one burst or in many. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
+RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and the optional **Subject Outline** setting measures sharpness **only inside the bird or animal**. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** uses the same measurement to point out possibly soft frames in one burst or in many. The new **Burst checks** panel shows which checks your bursts have had and runs the rest, and **RawCull Help** explains which AI model each control uses. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
 
 ## App Store changelog
 
@@ -45,8 +46,14 @@ Sharpness
 
 Soft-frame check
 - Check for Soft Frames in an open burst marks frames that may be out of focus. Press C to check and V to go to the next one.
-- The new card in Burst Groups checks the closest calls or all bursts.
 - Nothing is rated or rejected, and your sharpness scores stay as they are. Needs the SAM 3 model.
+
+Burst checks
+- One panel in Burst Groups shows which checks your bursts have had: sharpness ranking, soft frames and AI comments. One button runs the ones you choose, for all bursts or only close calls.
+- AI comments are saved on your Mac for each catalog. A new run replaces them.
+
+Help
+- Help > RawCull Help (Command-?) opens at the topic for the current view and shows which AI model each control uses.
 
 Burst Review
 - The B and 2 shortcuts rate the best one or two frames of a burst and no longer reject the others.
@@ -146,11 +153,34 @@ You can now look for possibly soft frames without scoring the whole catalog agai
 
 ### Many bursts at once
 
-- The **Soft-frame check** card in **Burst Groups** checks the **closest calls** or **all bursts**. It shows the number of photos and an estimated time first. Bursts you have already checked or decided on are skipped.
-- You can open and rate bursts while it runs. If you cancel, **Continue** goes on with the bursts that are left.
-- When it finishes, the card says how many frames may be soft. Open a burst to see them.
+- Turn on **Soft frames** in the new [Burst checks](#burst-checks) panel in **Burst Groups**. Bursts you have already checked or reviewed are skipped.
+- If you cancel, **Continue** goes on with the bursts that are left.
 
 The check never rates, rejects or moves a photo, and it does not change your sharpness scores or the suggested frame. The mark is a hint to take a look: it misses some soft frames and can appear on a sharp one. Results are saved, so they are there the next time you open the catalog.
+
+## Burst checks
+
+The **Burst checks** panel in **Burst Groups** replaces the **AI assessment** panel. It shows which checks your bursts have had, and one button runs the ones you choose. No check changes your ratings.
+
+| Check | What it does | What it changes |
+|---|---|---|
+| **Sharpness ranking** | Puts the sharpest frame first. It comes from sharpness scoring | Affects the suggested frame |
+| **Soft frames** | Marks frames where the bird or animal looks soft. Needs the **SAM 3** model | Only adds marks |
+| **AI comments** | The local Qwen model scores and describes the best two frames in each burst | Only adds comments |
+
+- A tag on each row says whether the check is included in scoring, will run, is running or is done. Each row also says whether it uses **Subject Outline**.
+- Choose **All bursts** or **Only close calls**, the bursts where the ranking is unsure between two frames. Reviewed bursts are skipped.
+- The button names what it runs, for example **Run Soft Frames and AI Comments**. The line below it shows the number of photos and, when known, about how long it takes.
+- When both are on, soft frames are checked first, so the **Sharpest** mark and the possibly soft frames agree when you read the comments. **View AI Assessment** shows the **Possibly soft** marks too.
+- AI comments are now **saved on your Mac for each catalog** and come back when you open the catalog again. A new run first deletes all earlier comments for that catalog, also with **Only close calls**. RawCull shows how many it replaces, and asks first.
+
+See [Burst Checks](/docs/similarity/#burst-checks) in the user guide.
+
+## Help in the app
+
+- **Help > RawCull Help**, or `Command-?`, opens at the topic for the current view. It follows the main window until you choose another topic; **Follow Current View** turns that back on.
+- Each topic says which AI models a control uses, whether they are available on your Mac, and what happens without them. It also says whether similarity uses **DataComp CLIP** or **Apple Vision** now, and why.
+- **?** buttons beside the sharpness controls, **Scoring Parameters**, **Burst checks**, **Semantic Search**, the burst toolbar, **AI Review** and **Settings > AI** open the topic for those controls.
 
 ## Burst Review labels, actions and review marks
 
@@ -170,7 +200,7 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 
 ## Burst Groups
 
-- When an AI assessment finishes, the card says what was completed and where to find the results, instead of showing a **Dismiss** link.
+- **Saved for later** is now in the sidebar, and **Recent groups** is gone from the overview, because the sidebar already leads to the bursts.
 - The sidebar in Burst Groups is disabled while AI work or catalog preparation runs, and comes back when it finishes or is cancelled.
 
 ## Combined Review
@@ -188,6 +218,7 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - Scanning a catalog skips hidden files, such as AppleDouble (`._`) files.
 - A new scan clears the focus points from the previous catalog. A damaged `focuspoints.json` is logged.
 - When you switch catalogs quickly, a thumbnail preload that is no longer needed stops, and the new one waits for it to finish first.
+- **Delete Cache** now also removes AI comments, soft-frame results, detected faces, eye states and subject masks, for every catalog. Sharpness scores and ratings stay.
 - Memory-pressure warnings lower the cache limits to a minimum instead of toward zero, which the cache treats as unlimited.
 - Disk cache cleanup deletes only files that the cache itself created.
 - Thumbnails and full-size JPGs that have not been used for 30 days are removed from the disk cache when RawCull starts.
@@ -195,6 +226,7 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - Cancelling a JPG export or **Cache JPGs** right after starting it now works.
 - Downloaded AI model files are checked against known checksums, and files that don't match are removed. The Qwen model is unloaded when it is idle or memory is low.
 - Damaged records from the MCP server no longer block new requests.
+- Photo assessments requested through the MCP server also check the burst for soft frames first, when SAM 3 is installed.
 - Settings are read only after the saved settings have loaded.
 
 ## Under the hood
@@ -205,7 +237,8 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - Added unit tests for the eye state, for People Ranking with several faces, and for sharpness inside the outline.
 - Added unit tests for the soft-frame check, the next-step bar, and cancelling and continuing burst preparation.
 - Added unit tests for the opening view's summary and the Subject Outline time estimate.
+- Added unit tests for Burst checks, saved AI comments and the Help topics.
 - Added tests that **Re-score** also ranks the analysed bursts again.
 - A burst analysis saved after a review decision now records the scoring settings its scores were made with, not the current ones.
 
-These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 488.
+These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 491.
