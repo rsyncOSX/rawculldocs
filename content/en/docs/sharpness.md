@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 20
 tags = ["sharpness"]
 categories = ["user doc"]
-lastmod = "2026-12-16"
+lastmod = "2026-12-18"
 +++
 
 Sharpness scoring measures detail to help you decide which frame in a burst to keep.
@@ -41,9 +41,9 @@ Sharpness is scored in a preview of 1024 px or more. Versions before 3.5.4 used 
 
 ## Measure Only Inside the Bird or Animal
 
-*Experimental, from version 3.5.4. Off by default.*
+*From version 3.5.4. Off by default.*
 
-The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. This option measures only the animal itself, in the full-size preview.
+The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. The **Subject Outline** option measures only the animal itself, in the full-size preview.
 
 To look for soft frames in some bursts only, use [Check for Soft Frames](/docs/similarity/#check-for-soft-frames) instead. It works without this option and keeps your scores.
 
@@ -53,8 +53,9 @@ To look for soft frames in some bursts only, use [Check for Soft Frames](/docs/s
 
 What to expect:
 
-- It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos.
-- The new score orders each burst and decides the suggested frame. The quality, source, thumbnail size, and weighting settings do not affect it.
+- It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos. **Scoring Parameters** and the next-step bar show an estimate for the open catalog, which follows the speed measured on your Mac.
+- The new score orders each burst and decides the suggested frame. The other scoring settings do not affect it, so **Subject Weighting** and **Border** are dimmed.
+- Quality, thumbnail size, and source still add time. Choose **Use the Fastest Settings** to set all three, or **Undo** to go back. The offer is hidden when the catalog already has scores made with the current settings.
 - A frame below half of its burst's sharpest is marked **Possibly soft**. Take a closer look at it. RawCull rejects nothing, and the mark misses some soft frames and can appear on a sharp one.
 - A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
 - If SAM 3 is missing or cannot be used, the whole run uses the standard score. A **Standard scores** notice next to the scoring button says why.

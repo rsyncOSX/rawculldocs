@@ -2,7 +2,7 @@
 title: RawCull
 linkTitle: Documentation
 menu: { main: { weight: 20 } }
-lastmod: 2026-12-17
+lastmod: 2026-12-18
 ---
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
@@ -18,6 +18,8 @@ The recommended way to cull is the **Burst Groups** view. Scan the catalog once,
 ### 1. Add a catalog
 
 Select **Add Catalog** and choose a folder of RAW files. The photos open in **Loupe** view.
+
+Until you select a catalog, version 3.5.4 also shows your focus scoring settings and which AI models are installed. Select **Change…** to open [Scoring Parameters](/docs/sharpness/#scoring-parameters).
 
 From version 3.5.4, the **next-step bar** at the top of the window names each of the steps below. Press its button or `Command-Return` to go on. See [Follow the Next Step](/docs/culling/#follow-the-next-step).
 

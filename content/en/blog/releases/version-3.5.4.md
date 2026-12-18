@@ -10,7 +10,7 @@ categories = ["changelog"]
 RawCull 3.5.4 is still in development. It is planned for release sometime after Christmas. These notes will be updated as the work continues.
 {{% /alert %}}
 
-RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and an optional, experimental setting measures sharpness **only inside the bird or animal**. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** uses the same measurement to point out possibly soft frames in one burst or in many. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
+RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution, and the optional **Subject Outline** setting measures sharpness **only inside the bird or animal**. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** uses the same measurement to point out possibly soft frames in one burst or in many. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
 
 ## App Store changelog
 
@@ -39,7 +39,9 @@ People Ranking for groups
 
 Sharpness
 - Sharpness is scored at 1024 px or more, so near-equal frames in a burst no longer change places so easily. Catalogs scored before need scoring once more.
-- New, experimental and off by default: measure sharpness only inside the bird or animal. Needs the SAM 3 model. Frames that may be out of focus are marked Possibly soft; nothing is rejected.
+- New and off by default: Subject Outline measures sharpness only inside the bird or animal. Needs the SAM 3 model. Frames that may be out of focus are marked Possibly soft; nothing is rejected.
+- RawCull shows about how long Subject Outline takes for your catalog, and offers the fastest settings for it.
+- The opening view shows your scoring settings and which AI models are installed.
 
 Soft-frame check
 - Check for Soft Frames in an open burst marks frames that may be out of focus. Press C to check and V to go to the next one.
@@ -82,6 +84,7 @@ A bar above every main view names the next thing to do, with one main button. It
 - The two **Review** buttons in the toolbar are now called **Burst Queue** and **AI Review**. Disabled toolbar buttons say what is missing.
 - An empty burst list says that it is empty, instead of showing a blank page.
 - Before any catalog is added, the window has an **Add Catalog** button.
+- Until you select a catalog, the opening view shows your focus scoring settings, with what each one gives and costs, and which AI models are installed. **Change…** opens **Scoring Parameters**, and **Settings…** opens the app's settings. The panel is left out when the window is too small.
 - Finding burst groups for the first time no longer asks about a full re-index.
 
 ## Cancel and continue burst preparation
@@ -108,19 +111,22 @@ A bar above every main view names the next thing to do, with one main button. It
 
 - Sharpness is scored in a preview of **1024 px or more**. Earlier versions used 512 px by default, where near-equal frames in a burst easily changed places. Catalogs scored before need scoring once more.
 
-### Optional: measure only inside the bird or animal
+### Subject Outline: measure only inside the bird or animal
 
-The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. A new setting measures only the animal itself, in the full-size preview:
+The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. The new **Subject Outline** setting measures only the animal itself, in the full-size preview:
 
 1. Install the **SAM 3** model in **Settings > AI**.
 2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
 3. In the grid, choose **Re-score** with no photos selected. Bursts you have already analysed are ranked again with the new scores. Running the burst analysis again also works.
 
-- The setting is **experimental and off by default**. It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos.
+- The setting is **off by default**. It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos.
 - The new score orders each burst and decides the suggested frame. A frame below half of its burst's sharpest is marked **Possibly soft**. That is a hint to take a look: RawCull does not reject anything, and the hint misses some soft frames and can mark a sharp one.
 - A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
 - If SAM 3 is missing or can't be used, the whole run uses the standard score, and a **Standard scores** notice says why.
 - The two kinds of score are never mixed. After you change the setting, older scores are shown as out of date until you score again.
+- The next-step bar, the question before **Find Burst Groups** or a re-index, and **Scoring Parameters** show about how long it takes for the open catalog. The estimate starts at 2.5 seconds per photo and follows the speed measured on your Mac. The question also has a button that opens **Scoring Parameters**.
+- Quality, thumbnail size and source add time but don't change the outline score. **Use the Fastest Settings** in **Scoring Parameters** sets all three, and **Undo** brings back your own. The offer is hidden when the catalog already has scores made with the current settings.
+- **Subject Weighting** and **Border** are dimmed while the outline gives the score, because they don't change it.
 
 ### Re-score updates the bursts
 
@@ -129,7 +135,7 @@ The standard score measures an area around the camera's autofocus point. When th
 
 ## Check for soft frames
 
-You can now look for possibly soft frames without scoring the whole catalog again. The check measures sharpness inside the bird or animal, like the optional setting above, but only in the bursts you choose. It needs the **SAM 3** model from **Settings > AI**, and takes about 2–3 seconds per photo on an M4 Mac.
+You can now look for possibly soft frames without scoring the whole catalog again. The check measures sharpness inside the bird or animal, like **Subject Outline** above, but only in the bursts you choose. It needs the **SAM 3** model from **Settings > AI**, and takes about 2–3 seconds per photo on an M4 Mac.
 
 ### In an open burst
 
@@ -198,7 +204,8 @@ The check never rates, rejects or moves a photo, and it does not change your sha
 - Each release build is tagged with its version and build number, and App Store uploads use the project's build number.
 - Added unit tests for the eye state, for People Ranking with several faces, and for sharpness inside the outline.
 - Added unit tests for the soft-frame check, the next-step bar, and cancelling and continuing burst preparation.
+- Added unit tests for the opening view's summary and the Subject Outline time estimate.
 - Added tests that **Re-score** also ranks the analysed bursts again.
 - A burst analysis saved after a review decision now records the scoring settings its scores were made with, not the current ones.
 
-These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 487.
+These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 488.
