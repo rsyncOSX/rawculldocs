@@ -55,4 +55,4 @@ You can export embedded JPGs from ARW, NEF, and DNG. To export a developed JPG, 
 
 Try a small catalog from each camera and compression mode you use. Check thumbnails, JPG zoom, metadata, and RAW mode separately before relying on a large review session. Keep macOS updated when possible. If a file fails, include the RawCull version, macOS version, camera model, extension, compression setting, and failing operation in your report.
 
-For viewer and export instructions, see [Culling Photos](/docs/culling/). For the parser and decoder boundaries, see [RAW Loading — Technical Detail](/docs/technical/raw-loading/).
+For viewer and export instructions, see [Culling Photos](/docs/culling/). For the parser and decoder boundaries, see [RAW Formats and Exposure Inspection](https://techrawcull.netlify.app/docs/raw-inspection/) in the technical documentation.

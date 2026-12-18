@@ -88,7 +88,7 @@ RawCull can read embedded previews directly from ARW, DNG, and NEF files. For ot
 | Set up local AI and review selected photos | [AI Analysis](/docs/ai/) |
 | Adjust preferences or manage previews and memory | [Settings](/docs/settings/), [Cache](/docs/cache/), and [Memory Pressure](/docs/memorypressure/) |
 | Understand folder permissions and local storage | [Security & Privacy](/docs/security/) |
-| See how RawCull measures, groups, and ranks photos | [Technical Documentation](/docs/technical/) |
+| See how RawCull measures, groups, and ranks photos | [Technical Documentation](https://techrawcull.netlify.app/docs/) |
 
 ## If Something Is Missing
 
