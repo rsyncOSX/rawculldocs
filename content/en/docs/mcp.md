@@ -98,7 +98,9 @@ Run one assessment at a time and retrieve its result before submitting another.
 From version 3.5.4, a request with `burstId` first checks every frame of the burst
 for soft frames, when the **SAM 3** model is installed. The result then lists the
 possibly soft frames under `softFrameCheck`, and gives each assessed photo its
-sharpness compared with the burst's sharpest. Qwen still assesses the two frames that
+sharpness compared with the burst's sharpest. A frame can be listed as possibly soft
+even when it is the burst's sharpest, because the whole burst can be soft. Frames
+marked **No subject** in the app are not listed. Qwen still assesses the two frames that
 were saved when the burst analysis ran. To skip the check, pass
 `checkSoftFrames: false`.
 

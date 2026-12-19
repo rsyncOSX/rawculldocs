@@ -34,7 +34,7 @@ Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores 
 When the scan finishes, the overview shows how many bursts need review. Choose one of two ways forward:
 
 - **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
-- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus and rank each burst more carefully, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
+- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus or have no animal in them and rank each burst more carefully, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
 
 ![Burst Groups after the scan, in a version before 3.5.4](/images/quickstart/3-burst-groups-ready.png)
 

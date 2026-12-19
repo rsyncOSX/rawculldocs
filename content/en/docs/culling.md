@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 10
 tags = ["culling"]
 categories = ["user doc"]
-lastmod = "2026-12-17"
+lastmod = "2026-12-19"
 +++
 
 RawCull records decisions without changing source photos. Add a folder as a catalog, then use **Loupe** to review one photograph at a time or **Grid** to work with many photographs.
@@ -37,7 +37,7 @@ You don't have to follow the bar; every view works as before. Hide it with its c
 | `2`–`5` | Set star rating |
 | `T` | Set the default 3-star rating |
 | Arrow keys | Previous or next photo |
-| `Z` | Open the embedded JPG at 100% zoom |
+| `Z` | Show the embedded JPG at 100% zoom, centered on the autofocus point. From version 3.5.4 it also works in the open zoom view |
 
 These shortcuts apply to the catalog culling workflow. In Burst Review, `P` means previous frame; use the shortcut help for the active view.
 

@@ -45,7 +45,7 @@ Sharpness is scored in a preview of 1024 px or more. Versions before 3.5.4 used 
 
 The sharpness score is a quick first measurement of the whole catalog. It measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird.
 
-[Check for Soft Frames](/docs/similarity/#check-for-soft-frames) measures only the animal itself, in the full-size preview. Run it in one burst with `C`, or for many bursts from **Burst checks**. It takes about 2–3 seconds per photo and needs the **SAM 3** model. A checked burst is ranked again with these measurements, so the suggested frame can change. Your catalog's sharpness scores stay as they are.
+[Check for Soft Frames](/docs/similarity/#check-for-soft-frames) measures only the animal itself, in the full-size preview. It also checks the fine detail in the animal's head, so it can tell when a whole burst is soft. Run it in one burst with `C`, or for many bursts from **Burst checks**. It takes about 4 seconds per photo on an M3 Pro Mac and needs the **SAM 3** model. A checked burst is ranked again with these measurements, so the suggested frame can change. Your catalog's sharpness scores stay as they are.
 
 ## Good Practice
 

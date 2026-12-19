@@ -35,7 +35,7 @@ The **Burst checks** panel on the Burst Groups overview shows which checks the b
 | Check | What it does | What it changes |
 |---|---|---|
 | **Sharpness ranking** | A quick first ranking of each burst. It comes from sharpness scoring, so there is nothing to turn on here. | Sets the suggested frame until the burst is checked for soft frames |
-| **Soft frames** | Measures sharpness inside the bird or animal, and marks soft frames. Needs the **SAM 3** model. | Ranks the burst again, so the suggested frame can change |
+| **Soft frames** | Measures sharpness inside the bird or animal and in its head, and marks soft frames. Needs the **SAM 3** model. | Ranks the burst again, so the suggested frame can change |
 | **AI comments** | Scores and describes the best two frames in each burst with the local Qwen model, which looks at the whole photo. | Only adds comments |
 
 Each row also says whether the check is done, will run, or is not available.
@@ -56,15 +56,20 @@ AI comments are saved on your Mac for each catalog and come back when you open t
 
 *From version 3.5.4. Needs the **SAM 3** model from **Settings > AI**.*
 
-The check points out frames that may be out of focus. It measures sharpness inside the bird or animal, so a sharp background cannot hide a soft subject. It takes about 2–3 seconds per photo on an M4 Mac.
+The check points out frames that may be out of focus. It measures sharpness inside the bird or animal, so a sharp background cannot hide a soft subject. It also looks for the animal's head and measures the fine detail there. It takes about 4 seconds per photo on an M3 Pro Mac.
 
-**In an open burst,** choose **Check for Soft Frames** or press `C`. Possibly soft frames get a **Possibly soft** mark in the filmstrip. Press `V` to go to the next one. A line above the image shows how the frame compares with the burst's sharpest and where it was measured. Leaving the burst stops the check; frames already measured are kept.
+| Mark | Meaning |
+|---|---|
+| **Possibly soft** | There is little fine detail in the head. This also works when every frame in the burst is soft. If no clear head is found, the frame has less than half the detail of the burst's sharpest frame |
+| **No subject** | No bird or animal was found in the frame |
+
+**In an open burst,** choose **Check for Soft Frames** or press `C`. The marks appear in the filmstrip. Press `V` to go to the next possibly soft frame. A line above the image shows how the frame compares with the burst's sharpest and where it was measured, and says when the head has little fine detail. Leaving the burst stops the check; frames already measured are kept.
 
 **For many bursts,** turn on **Soft frames** in [Burst checks](#burst-checks) on the Burst Groups overview. Bursts you have already checked or reviewed are skipped.
 
-A checked burst is ranked again with these measurements, so the suggested frame agrees with the marks. The frames can change places while the burst is open, at the moment the check finishes. Your ratings, your **Mark Reviewed** and **Defer** choices, and a pick you made yourself stay as they are. Results are saved for about 30 days, so the ranking is the same the next time you open the catalog. If they expire, a photo changes, or you use **Delete Cache**, the burst goes back to the quick ranking until you check it again.
+A checked burst is ranked again with these measurements, so the suggested frame can change. The order compares the whole animal within the burst, not only the head. In a burst where every frame is soft, the suggested frame can therefore also be marked **Possibly soft**. The frames can change places while the burst is open, at the moment the check finishes. Your ratings, your **Mark Reviewed** and **Defer** choices, and a pick you made yourself stay as they are. Results are saved for about 30 days, so the marks and the ranking are the same the next time you open the catalog. If they expire, a photo changes, or you use **Delete Cache**, the burst goes back to the quick ranking until you check it again.
 
-The check never rates, rejects, or moves a photo. It misses some soft frames and can mark a sharp one, so look before you decide. Be extra careful with a frame measured over the whole frame: no animal was found in it.
+The check never rates, rejects, or moves a photo. It misses some soft frames, mostly those that are only slightly soft, and can mark a sharp one, so look before you decide. Be extra careful with frames measured around the focus point or over the whole frame, because the outline of the animal could not be used there.
 
 ## Review Bursts
 
@@ -77,7 +82,8 @@ The suggested frame carries a badge that says how clear the lead is:
 | Sharpest | It is clearly the sharpest frame. The burst is called **Clearly sharpest** |
 | Suggested | It leads, but not clearly, or another frame measured sharper |
 | Check frame | The frames are close, or there is too little to go on |
-| Possibly soft | Not the suggestion, but a frame that measured much softer than the sharpest. Shown after [Check for Soft Frames](#check-for-soft-frames) |
+| Possibly soft | A frame that may be out of focus. It can appear together with one of the badges above. Shown after [Check for Soft Frames](#check-for-soft-frames) |
+| No subject | No bird or animal was found in the frame. Shown after [Check for Soft Frames](#check-for-soft-frames) |
 
 The badges describe measured sharpness, not which photo is best. Pose, light, and timing are yours to judge.
 

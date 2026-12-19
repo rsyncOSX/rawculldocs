@@ -11,7 +11,7 @@ categories = ["changelog"]
 RawCull 3.5.4 is still in development. It is planned for release sometime after Christmas. These notes will be updated as the work continues.
 {{% /alert %}}
 
-RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** measures sharpness **only inside the bird or animal**. It points out possibly soft frames and ranks the burst again, for one burst or for many. The new **Burst checks** panel shows which checks your bursts have had and runs the rest, and **RawCull Help** explains which AI model each control uses. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
+RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** measures sharpness **only inside the bird or animal**. It points out possibly soft frames, also when the **whole burst is soft**, and ranks the burst again, for one burst or for many. The new **Burst checks** panel shows which checks your bursts have had and runs the rest, and **RawCull Help** explains which AI model each control uses. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
 
 ## App Store changelog
 
@@ -43,6 +43,7 @@ Sharpness
 
 Soft-frame check
 - Check for Soft Frames in an open burst measures sharpness only inside the bird or animal, and marks frames that may be out of focus. Press C to check and V to go to the next one.
+- It looks at the animal's head, so it also finds bursts where every frame is soft. Frames without an animal are marked No subject.
 - The burst is then ranked again, so the suggested frame can change. Nothing is rated or rejected, and frames you picked yourself stay. Needs the SAM 3 model.
 
 Burst checks
@@ -60,6 +61,9 @@ Burst Review
 
 Copying
 - Copy Tagged Files is now Copy Keepers, and also copies photos marked with P.
+
+Zoom
+- Z now also works in the open zoom view: it shows the embedded JPG at 100%, centered on the autofocus point.
 
 Fixes
 - Rating one single image no longer marks all of them as reviewed.
@@ -122,12 +126,20 @@ A bar above every main view names the next thing to do, with one main button. It
 
 ## Check for soft frames
 
-The sharpness score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. The new check measures only the animal itself, in the full-size preview, and only in the bursts you choose. It needs the **SAM 3** model from **Settings > AI**, and takes about 2–3 seconds per photo on an M4 Mac.
+The sharpness score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. The new check measures only the animal itself, in the full-size preview, and only in the bursts you choose. It needs the **SAM 3** model from **Settings > AI**, and takes about 4 seconds per photo on an M3 Pro Mac.
+
+### How a frame is judged
+
+- SAM 3 finds the animal and its **head**. The head has eyes, bill and fine feathers in nearly every pose, so its sharpness is measured on a fixed scale. A frame with little fine detail in the head is marked **Possibly soft**, also when every frame in the burst is soft.
+- Without a clear head, a frame is compared with its burst. Below half of the burst's sharpest, it is marked **Possibly soft**.
+- A frame where no bird or animal is found is marked **No subject**.
+
+On 112 photos tagged by hand, the check points out 31 of the 35 rejected frames: 26 as **Possibly soft** and 5 as **No subject**. It marks none of the 77 photos in focus. The limit was chosen on these same photos, from two cameras, so expect other results on your own.
 
 ### In an open burst
 
 - Choose **Check for Soft Frames** at the top of the burst, or press **C**. When it is done, the button says how many frames are possibly soft. Click it, or press **V**, to go to the next one.
-- Frames below half of the burst's sharpest are marked **Possibly soft** in the filmstrip. A line above the image shows how the frame compares with the sharpest one, and whether it was measured on the subject, around the focus point or over the whole frame.
+- The marks appear in the filmstrip. A line above the image shows how the frame compares with the sharpest one, and whether it was measured on the subject, around the focus point or over the whole frame.
 - A checked burst is ranked again with these measurements, so the suggested frame can change. **Sharpest** and the **Sharpness** order use them too.
 - Leaving the burst stops the check. Frames already measured are kept, so the next check continues with the rest.
 
@@ -138,10 +150,12 @@ The sharpness score measures an area around the camera's autofocus point. When t
 
 ### What it changes
 
-- Each checked burst gets a new ranking, so the suggested frame agrees with the marks. Your ratings, review marks and frames you picked yourself stay as they are, and so do the catalog's sharpness scores.
-- The check never rates, rejects or moves a photo. The mark is a hint to take a look: it misses some soft frames and can appear on a sharp one.
+- Each checked burst gets a new ranking, which compares the whole animal within the burst. In a burst that is soft throughout, the suggested frame can also be **Possibly soft**. Your ratings, review marks and frames you picked yourself stay as they are, and so do the catalog's sharpness scores.
+- The check never rates, rejects or moves a photo. The marks are a hint to take a look: the check misses some soft frames, mostly those that are only slightly soft, and can mark a sharp one.
 - A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
 - Results are saved for about 30 days, so the marks and the ranking are there the next time you open the catalog. If they expire, a photo changes, or you use **Delete Cache**, the burst goes back to the quick sharpness ranking until you check it again.
+
+If you checked bursts in an earlier test build, those results are no longer used, because they don't include the head. The bursts go back to the quick ranking until you check them again.
 
 Earlier test builds of 3.5.4 had a **Subject Outline** setting in **Scoring Parameters**, which did this measurement for the whole catalog. It took around 45 minutes for 1,000 photos, and is replaced by this check. A catalog scored with that setting needs scoring once more.
 
@@ -152,16 +166,20 @@ The **Burst checks** panel in **Burst Groups** replaces the **AI assessment** pa
 | Check | What it does | What it changes |
 |---|---|---|
 | **Sharpness ranking** | A quick first ranking of each burst. It comes from sharpness scoring | Sets the suggested frame until the burst is checked for soft frames |
-| **Soft frames** | Measures sharpness inside the bird or animal, and marks soft frames. Needs the **SAM 3** model | Ranks the burst again, so the suggested frame can change |
+| **Soft frames** | Measures sharpness inside the bird or animal and in its head, and marks soft frames. Needs the **SAM 3** model | Ranks the burst again, so the suggested frame can change |
 | **AI comments** | The local Qwen model scores and describes the best two frames in each burst | Only adds comments |
 
 - A tag on each row says whether the check will run, is running or is done.
 - Choose **All bursts** or **Only close calls**, the bursts where the ranking is unsure between two frames. Reviewed bursts are skipped.
 - The button names what it runs, for example **Run Soft Frames and AI Comments**. The line below it shows the number of photos and, when known, about how long it takes.
-- When both are on, soft frames are checked first, and the AI comments cover the best two frames after the check. **View AI Assessment** shows the **Possibly soft** marks too.
+- When both are on, soft frames are checked first, and the AI comments cover the best two frames after the check. **View AI Assessment** shows the **Possibly soft** and **No subject** marks too.
 - AI comments are now **saved on your Mac for each catalog** and come back when you open the catalog again. A new run first deletes all earlier comments for that catalog, also with **Only close calls**. RawCull shows how many it replaces, and asks first.
 
 See [Burst Checks](/docs/similarity/#burst-checks) in the user guide.
+
+## Actual pixels in the zoom view
+
+- **Z** now works in the open zoom view as it does in Loupe and the grids: it shows the embedded JPG at 100%, centered on the autofocus point, with the focus point marker on. The photos you go to next open the same way.
 
 ## Help in the app
 
@@ -224,9 +242,9 @@ See [Burst Checks](/docs/similarity/#burst-checks) in the user guide.
 - The performance benchmarks, real-photo tests and installed-model tests, including the Qwen real-model test, moved to a separate test project. The fast unit and Smoke tests stay with the app.
 - Each release build is tagged with its version and build number, and App Store uploads use the project's build number.
 - Added unit tests for the eye state, for People Ranking with several faces, and for sharpness inside the outline.
-- Added unit tests for the soft-frame check and its ranking, the next-step bar, and cancelling and continuing burst preparation.
+- Added unit tests for the soft-frame check, its head measurement and its ranking, the next-step bar, and cancelling and continuing burst preparation.
 - Added unit tests for Burst checks, saved AI comments and the Help topics.
 - Added tests that **Re-score** also ranks the analysed bursts again.
 - A burst analysis saved after a review decision now records the scoring settings its scores were made with, not the current ones.
 
-These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 491.
+These notes cover the changes from the `v3.5.3` tag through RawCull 3.5.4, build 492.
