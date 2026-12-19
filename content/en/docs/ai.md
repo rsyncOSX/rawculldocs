@@ -3,7 +3,7 @@ author = "Thomas Evensen"
 title = "AI Analysis"
 description = "Set up RawCull’s local AI models, choose a Review preset, and enable fast CLIP similarity."
 date = "2026-11-24"
-lastmod = "2026-12-18"
+lastmod = "2026-12-19"
 weight = 50
 tags = ["ai", "review", "clip"]
 categories = ["user doc"]
@@ -27,7 +27,7 @@ each control uses and which are available on your Mac. Choose
 | Model | What it does |
 | --- | --- |
 | **DataComp CLIP** | Matches photos by visual content so RawCull can group similar frames. It also connects photos with words, so you can search for a description like “bird in flight” or check how closely a subject crop matches a description during review. |
-| **SAM 3** | Finds the outline of a subject and creates a mask. RawCull uses that outline to measure sharpness on the subject itself, even when the background contains sharp detail. |
+| **SAM 3** | Finds the outline of a subject and creates a mask. The [soft-frame check](/docs/similarity/#check-for-soft-frames) and **Focus check** use that outline to measure sharpness on the subject itself, even when the background contains sharp detail. |
 | **Qwen3-VL-2B-Instruct** | Looks at a photo preview and puts observations into words. It can comment on composition, exposure, and how clearly the subject is visible. Use its observations alongside your own inspection of the frame. |
 
 ## Choose a Review button

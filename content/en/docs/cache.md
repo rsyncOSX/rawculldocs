@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 90
 tags = ["memory", "cache", "performance"]
 categories = ["user doc"]
-lastmod = "2026-12-18"
+lastmod = "2026-12-19"
 +++
 
 RawCull saves copies of previews in a cache so catalogs reopen and scroll faster.
@@ -24,7 +24,7 @@ Open **RawCull > Settings > Cache** to see memory previews, grid thumbnails, dis
 - AI comments from [Burst checks](/docs/similarity/#burst-checks)
 - saved Combined Reviews, including masks, saved images and crops used by the models, and review history
 
-Previews are made again when needed. For the open catalog, choose **Find Burst Groups** again, and run the checks or reviews you still want. While RawCull is analyzing photos, **Delete Cache** is unavailable until the analysis finishes.
+Previews are made again when needed. For the open catalog, choose **Find Burst Groups** again, and run the checks or reviews you still want. Until you check for soft frames again, bursts use the quick sharpness ranking. While RawCull is analyzing photos, **Delete Cache** is unavailable until the analysis finishes.
 
 Original photos, ratings, sharpness scores, **Mark Reviewed** and **Defer** choices, settings, and downloaded AI models are kept.
 

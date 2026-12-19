@@ -2,7 +2,7 @@
 title: RawCull
 linkTitle: Documentation
 menu: { main: { weight: 20 } }
-lastmod: 2026-12-18
+lastmod: 2026-12-19
 ---
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
@@ -19,8 +19,6 @@ The recommended way to cull is the **Burst Groups** view. Scan the catalog once,
 
 Select **Add Catalog** and choose a folder of RAW files. The photos open in **Loupe** view.
 
-Until you select a catalog, version 3.5.4 also shows your focus scoring settings and which AI models are installed. Select **Change…** to open [Scoring Parameters](/docs/sharpness/#scoring-parameters).
-
 From version 3.5.4, the **next-step bar** at the top of the window names each of the steps below. Press its button or `Command-Return` to go on. See [Follow the Next Step](/docs/culling/#follow-the-next-step).
 
 ![A catalog of RAW files open in Loupe view](/images/quickstart/1-catalog-loupe.jpg)
@@ -36,7 +34,7 @@ Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores 
 When the scan finishes, the overview shows how many bursts need review. Choose one of two ways forward:
 
 - **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
-- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
+- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus and rank each burst more carefully, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
 
 ![Burst Groups after the scan, in a version before 3.5.4](/images/quickstart/3-burst-groups-ready.png)
 

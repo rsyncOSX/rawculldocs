@@ -5,10 +5,10 @@ date = "2026-07-15"
 weight = 20
 tags = ["sharpness"]
 categories = ["user doc"]
-lastmod = "2026-12-18"
+lastmod = "2026-12-19"
 +++
 
-Sharpness scoring measures detail to help you decide which frame in a burst to keep.
+Sharpness scoring measures detail to help you decide which frame in a burst to keep. It gives every burst a quick first ranking.
 
 ## Score Photos
 
@@ -27,7 +27,7 @@ The score is only comparable between frames of the same scene, so RawCull compar
 
 - **Burst views** order each burst's frames by sharpness. The grid and the loupe view sort by name or by similarity, never by sharpness.
 - **Sharpness** in the info panel's Culling section shows the frame's score relative to the sharpest frame in its burst, for example `Good · 78 % of burst’s sharpest`. In a burst where every frame is soft, the best of them still reads as sharp. Frames outside a burst show the measured value.
-- The **recommended frame** in each burst and the sharpness badges use the same score.
+- The **suggested frame** in each burst and the sharpness badges use the same score, until the burst is [checked for soft frames](#check-a-burst-more-carefully).
 
 A featureless subject area, such as fog or plain sky, has no measurable focus, and its frames score 0.
 
@@ -39,31 +39,18 @@ The parameter sheet also controls thumbnail size, border exclusion, subject clas
 
 Sharpness is scored in a preview of 1024 px or more. Versions before 3.5.4 used 512 px by default, so catalogs scored earlier need scoring once more.
 
-## Measure Only Inside the Bird or Animal
+## Check a Burst More Carefully
 
-*From version 3.5.4. Off by default.*
+*From version 3.5.4.*
 
-The standard score measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird. The **Subject Outline** option measures only the animal itself, in the full-size preview.
+The sharpness score is a quick first measurement of the whole catalog. It measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird.
 
-To look for soft frames in some bursts only, use [Check for Soft Frames](/docs/similarity/#check-for-soft-frames) instead. It works without this option and keeps your scores.
-
-1. Install the **SAM 3** model in **Settings > AI**.
-2. Open **Scoring Parameters** and turn on **Measure only inside the bird or animal**.
-3. Choose **Re-score** in the grid with no photos selected, or run the burst analysis again.
-
-What to expect:
-
-- It takes about 2–3 seconds per photo on an M4 Mac, or around 45 minutes for 1,000 photos. **Scoring Parameters** and the next-step bar show an estimate for the open catalog, which follows the speed measured on your Mac.
-- The new score orders each burst and decides the suggested frame. The other scoring settings do not affect it, so **Subject Weighting** and **Border** are dimmed.
-- Quality, thumbnail size, and source still add time. Choose **Use the Fastest Settings** to set all three, or **Undo** to go back. The offer is hidden when the catalog already has scores made with the current settings.
-- A frame below half of its burst's sharpest is marked **Possibly soft**. Take a closer look at it. RawCull rejects nothing, and the mark misses some soft frames and can appear on a sharp one.
-- A photo where no animal is found is measured around the autofocus point, or over most of the frame when there is none.
-- If SAM 3 is missing or cannot be used, the whole run uses the standard score. A **Standard scores** notice next to the scoring button says why.
-- The two kinds of score are never mixed. After you change the option, older scores show as out of date until you score again.
+[Check for Soft Frames](/docs/similarity/#check-for-soft-frames) measures only the animal itself, in the full-size preview. Run it in one burst with `C`, or for many bursts from **Burst checks**. It takes about 2–3 seconds per photo and needs the **SAM 3** model. A checked burst is ranked again with these measurements, so the suggested frame can change. Your catalog's sharpness scores stay as they are.
 
 ## Good Practice
 
 - Compare scores only between frames of the same burst and scoring setup.
+- Check for soft frames in bursts with a small subject or a detailed background.
 - Inspect important candidates at high zoom.
 - Use [Focus Mask](/docs/focuspeaking/) to see where RawCull detects detail.
 - In a burst, combine sharpness with expression, pose, framing, and timing.

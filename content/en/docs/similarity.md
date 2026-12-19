@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-12-18"
+lastmod = "2026-12-19"
 +++
 
 The **Burst Groups** view groups visually related frames into bursts and suggests strong candidates. It is the recommended way to cull a catalog. It shortens review while leaving the final choice to you.
@@ -34,19 +34,19 @@ The **Burst checks** panel on the Burst Groups overview shows which checks the b
 
 | Check | What it does | What it changes |
 |---|---|---|
-| **Sharpness ranking** | Puts the sharpest frame first. It comes from sharpness scoring, so there is nothing to turn on here. | Affects the suggested frame |
-| **Soft frames** | Marks frames where the bird or animal looks soft. Needs the **SAM 3** model. | Only adds marks |
+| **Sharpness ranking** | A quick first ranking of each burst. It comes from sharpness scoring, so there is nothing to turn on here. | Sets the suggested frame until the burst is checked for soft frames |
+| **Soft frames** | Measures sharpness inside the bird or animal, and marks soft frames. Needs the **SAM 3** model. | Ranks the burst again, so the suggested frame can change |
 | **AI comments** | Scores and describes the best two frames in each burst with the local Qwen model, which looks at the whole photo. | Only adds comments |
 
-Each row also says whether the check uses [Subject Outline](/docs/sharpness/#measure-only-inside-the-bird-or-animal), and whether it is done, will run, or is not available.
+Each row also says whether the check is done, will run, or is not available.
 
 To run checks when the burst lists are ready:
 
-1. Turn on **Soft frames**, **AI comments**, or both. Soft frames needs no new run if scoring used Subject Outline.
+1. Turn on **Soft frames**, **AI comments**, or both.
 2. Choose **All bursts**, or **Only close calls** to check only the bursts where the ranking is unsure between two frames. That is faster. Reviewed bursts are skipped.
 3. Select the run button. It names what it starts, for example **Run Soft Frames and AI Comments**. The line below it shows the number of photos and, when known, about how long it takes.
 
-Soft frames run first, then AI comments. The burst lists are available again when the run finishes or is cancelled. After **Cancel**, finished bursts are kept, and **Continue** checks the rest. An AI comments run can be continued until you quit RawCull.
+Soft frames run first, then AI comments, so the comments cover the best two frames after the check. The burst lists are available again when the run finishes or is cancelled. After **Cancel**, finished bursts are kept, and **Continue** checks the rest. An AI comments run can be continued until you quit RawCull.
 
 When the run is finished, select **View Results** to read the AI comments, or **Run More Checks** to choose again. In an open burst, **View AI Assessment** opens the comments for that burst. Comments can be wrong, so review them before you decide.
 
@@ -62,7 +62,9 @@ The check points out frames that may be out of focus. It measures sharpness insi
 
 **For many bursts,** turn on **Soft frames** in [Burst checks](#burst-checks) on the Burst Groups overview. Bursts you have already checked or reviewed are skipped.
 
-The check never rates, rejects, or moves a photo, and the suggested frame stays the same. It misses some soft frames and can mark a sharp one, so look before you decide. Be extra careful with a frame measured over the whole frame: no animal was found in it.
+A checked burst is ranked again with these measurements, so the suggested frame agrees with the marks. The frames can change places while the burst is open, at the moment the check finishes. Your ratings, your **Mark Reviewed** and **Defer** choices, and a pick you made yourself stay as they are. Results are saved for about 30 days, so the ranking is the same the next time you open the catalog. If they expire, a photo changes, or you use **Delete Cache**, the burst goes back to the quick ranking until you check it again.
+
+The check never rates, rejects, or moves a photo. It misses some soft frames and can mark a sharp one, so look before you decide. Be extra careful with a frame measured over the whole frame: no animal was found in it.
 
 ## Review Bursts
 
@@ -75,7 +77,7 @@ The suggested frame carries a badge that says how clear the lead is:
 | Sharpest | It is clearly the sharpest frame. The burst is called **Clearly sharpest** |
 | Suggested | It leads, but not clearly, or another frame measured sharper |
 | Check frame | The frames are close, or there is too little to go on |
-| Possibly soft | Not the suggestion, but a frame that measured much softer than the sharpest. Shown after [Check for Soft Frames](#check-for-soft-frames), or with [measuring inside the bird or animal](/docs/sharpness/#measure-only-inside-the-bird-or-animal) |
+| Possibly soft | Not the suggestion, but a frame that measured much softer than the sharpest. Shown after [Check for Soft Frames](#check-for-soft-frames) |
 
 The badges describe measured sharpness, not which photo is best. Pose, light, and timing are yours to judge.
 
@@ -101,7 +103,7 @@ Open **Close-ups** in Burst Review to inspect the active frame. Command-click fr
 
 Choose an area to inspect or use the recorded autofocus point when available. The **JPG** and **RAW** source picker applies to both the main burst preview and the close-ups. The picker reads **RAW 9** when every relevant frame supports it. In a mixed selection, each crop identifies the decoder it used.
 
-Each close-up card in a burst shows why the burst recommendation came out as it did. A badge marks the **Recommended** frame with its confidence, the **Ranked second** frame, or **Your pick** after you choose a different winner. Four short rows show the frame's sharpness compared with the sharpest frame in the burst, its place in the burst, its ranking score, and whether the camera recorded an AF point. A line below says which preview the scores came from. The recommended and second-ranked cards add a short **Why**: how far ahead the frame is, one caution, and a reminder that sharpness is measured around the AF point (or on the main subject, or inside the animal's outline), not on the area you chose in the close-up. Hover over a row for details.
+Each close-up card in a burst shows why the burst recommendation came out as it did. A badge marks the **Recommended** frame with its confidence, the **Ranked second** frame, or **Your pick** after you choose a different winner. Four short rows show the frame's sharpness compared with the sharpest frame in the burst, its place in the burst, its ranking score, and whether the camera recorded an AF point. A line below says which preview the scores came from. The recommended and second-ranked cards add a short **Why**: how far ahead the frame is, one caution, and a reminder that sharpness is measured around the AF point (or on the main subject, or inside the animal in a burst checked for soft frames), not on the area you chose in the close-up. Hover over a row for details.
 
 When a value cannot be compared fairly, for example because a pinned reference comes from another burst, the card shows *Not comparable* and says why instead of a misleading number.
 
@@ -111,7 +113,7 @@ The panel can detect human faces and, where supported, show experimental animal 
 
 With **Ranking** order active, choose **Apply People Ranking** for a burst showing the same person or group. RawCull checks the entire burst for at least two frames, the same measurable faces in every frame, matching embedded-preview dimensions, and comparable face sizes. If a check fails, the existing order stays in place and RawCull explains why.
 
-Face detail can move either of the first two ranked candidates to the top. In a group, each frame counts by its least detailed face. Frames where a face has closed eyes move last. **Most face detail** marks the highest face-detail measurement across the burst and can appear on another frame. People Ranking changes the displayed order. Choose **Restore Ranked Order** to return to the baseline.
+Face detail can move either of the first two ranked candidates to the top. In a group, each frame counts by its least detailed face. Frames where a face has closed eyes move last. **Most face detail** marks the highest face-detail measurement across the burst and can appear on another frame. People Ranking changes the displayed order. Choose **Restore Ranked Order** to return to the baseline. If you check the burst for soft frames afterwards, apply People Ranking again.
 
 ## Semantic Search
 
