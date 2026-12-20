@@ -1,7 +1,7 @@
 +++
 author = "Thomas Evensen"
 title = "Version 3.5.4"
-date = "2026-12-14"
+date = "2026-12-20"
 lastmod = "2026-12-19"
 tags = ["changelog", "version 3.5.4"]
 categories = ["changelog"]
@@ -18,7 +18,7 @@ RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review n
 The **What's New** text for App Store Connect:
 
 ```text
-RawCull 3.5.4 is a follow-up to 3.5.3. Burst Review now checks for closed eyes, and People Ranking works for group photos. A new bar shows what to do next.
+Burst Review now checks for closed eyes, and People Ranking works for group photos. A new bar shows what to do next.
 
 Next step
 - A bar at the top of the window names the next step, from adding a catalog to copying your picks. Press its button or Command-Return.
