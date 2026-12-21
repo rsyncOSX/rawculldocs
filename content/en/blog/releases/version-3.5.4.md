@@ -7,8 +7,8 @@ tags = ["changelog", "version 3.5.4"]
 categories = ["changelog"]
 +++
 
-{{% alert title="In development" color="info" %}}
-RawCull 3.5.4 is still in development. It is planned for release sometime after Christmas. These notes will be updated as the work continues.
+{{% alert title="Released" color="warning" %}}
+Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
 {{% /alert %}}
 
 RawCull 3.5.4 follows [3.5.3]({{< relref "version-3.5.3.md" >}}). Burst Review now checks whether the eyes of each detected face are **open or closed**. The Close-ups panel shows an eye badge under each face, and **People Ranking** moves frames with closed eyes last. People Ranking also works for **group photos**: it no longer needs exactly one face per frame. Sharpness is scored at a higher resolution. A new **next-step bar** guides you from adding a catalog to copying your picks, and burst preparation can be cancelled. A new **soft-frame check** measures sharpness **only inside the bird or animal**. It points out possibly soft frames, also when the **whole burst is soft**, and ranks the burst again, for one burst or for many. The new **Burst checks** panel shows which checks your bursts have had and runs the rest, and **RawCull Help** explains which AI model each control uses. The one-click burst actions no longer reject frames, and review marks are saved with your ratings. Combined Review handles a common Qwen mistake better, and many smaller fixes make caching, scanning and Combined Review more dependable.
