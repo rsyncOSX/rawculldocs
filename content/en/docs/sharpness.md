@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 20
 tags = ["sharpness"]
 categories = ["user doc"]
-lastmod = "2026-12-19"
+lastmod = "2026-12-21"
 +++
 
 Sharpness scoring measures detail to help you decide which frame in a burst to keep. It gives every burst a quick first ranking.
@@ -37,11 +37,9 @@ For normal culling, use **Fast** quality with **Embedded Preview**. Use **Balanc
 
 The parameter sheet also controls thumbnail size, border exclusion, subject classification, and how strongly the detected subject affects the score. Larger images and developing RAW data take longer.
 
-Sharpness is scored in a preview of 1024 px or more. Versions before 3.5.4 used 512 px by default, so catalogs scored earlier need scoring once more.
+Sharpness is scored in a preview of 1024 px or more. Catalogs scored at a lower resolution by an older version of RawCull need scoring once more.
 
 ## Check a Burst More Carefully
-
-*From version 3.5.4.*
 
 The sharpness score is a quick first measurement of the whole catalog. It measures an area around the camera's autofocus point. When the bird is small or far away, most of that area is background, so a sharp background can hide a soft bird.
 

@@ -7,12 +7,8 @@ date = "2026-12-06"
 weight = 12
 tags = ["XMP", "culling", "ratings"]
 categories = ["user doc"]
-lastmod = "2026-12-17"
+lastmod = "2026-12-21"
 +++
-
-{{% alert title="Coming in the next version" color="info" %}}
-XMP support will be released in the next version of RawCull. It is not available in RawCull 3.5.0 or earlier.
-{{% /alert %}}
 
 ## What Is XMP?
 

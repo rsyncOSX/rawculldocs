@@ -5,14 +5,14 @@ date = "2026-07-15"
 weight = 40
 tags = ["similarity", "bursts"]
 categories = ["user doc"]
-lastmod = "2026-12-19"
+lastmod = "2026-12-21"
 +++
 
 The **Burst Groups** view groups visually related frames into bursts and suggests strong candidates. It is the recommended way to cull a catalog. It shortens review while leaving the final choice to you.
 
 RawCull can use DataComp CLIP or Apple Vision for visual grouping. Install and enable DataComp CLIP in **Settings > AI** to index a catalog for semantic search.
 
-From version 3.5.4, the **?** buttons beside the controls open [RawCull Help](/docs/#get-help-in-the-app) at the matching topic.
+The **?** buttons beside the controls open [RawCull Help](/docs/#get-help-in-the-app) at the matching topic.
 
 ## Find Burst Groups
 
@@ -27,8 +27,6 @@ To stop the scan, select **Cancel** in the next-step bar. Ratings and review mar
 Lower the similarity slider to group only very similar photos. Raise it to include more related frames.
 
 ## Burst Checks
-
-*From version 3.5.4. Earlier versions have an **AI assessment** panel instead.*
 
 The **Burst checks** panel on the Burst Groups overview shows which checks the bursts have had and runs the ones you choose. No check changes your ratings.
 
@@ -54,7 +52,7 @@ AI comments are saved on your Mac for each catalog and come back when you open t
 
 ## Check for Soft Frames
 
-*From version 3.5.4. Needs the **SAM 3** model from **Settings > AI**.*
+*Needs the **SAM 3** model from **Settings > AI**.*
 
 The check points out frames that may be out of focus. It measures sharpness inside the bird or animal, so a sharp background cannot hide a soft subject. It also looks for the animal's head and measures the fine detail there. It takes about 4 seconds per photo on an M3 Pro Mac.
 

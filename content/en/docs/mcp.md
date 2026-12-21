@@ -3,7 +3,7 @@ author = "Thomas Evensen"
 title = "Model Context Protocol (MCP)"
 description = "Connect Codex to RawCull’s local MCP helper, authorize catalog access, analyze bursts, and assess photos."
 date = "2026-11-13"
-lastmod = "2026-12-19"
+lastmod = "2026-12-21"
 weight = 45
 tags = ["mcp", "bursts"]
 categories = ["user doc"]
@@ -76,7 +76,7 @@ to track progress and `list_bursts` to read the completed rankings. For a catalo
 with saved analysis permission, `start_catalog_analysis` can queue the job
 directly.
 
-The rankings are the same as in the app. From version 3.5.4, a burst that you have
+The rankings are the same as in the app. A burst that you have
 already [checked for soft frames](/docs/similarity/#check-for-soft-frames) is ranked
 with that check. Other bursts use the quick sharpness ranking.
 
@@ -95,7 +95,7 @@ A request can target a burst's saved recommendation and alternate via
 or more rubric fields from `composition`, `exposure`, and `subjectVisibility`.
 Run one assessment at a time and retrieve its result before submitting another.
 
-From version 3.5.4, a request with `burstId` first checks every frame of the burst
+A request with `burstId` first checks every frame of the burst
 for soft frames, when the **SAM 3** model is installed. The result then lists the
 possibly soft frames under `softFrameCheck`, and gives each assessed photo its
 sharpness compared with the burst's sharpest. A frame can be listed as possibly soft
@@ -130,9 +130,9 @@ re-enabling it, run a fresh burst analysis before requesting an assessment.
 | `get_analysis_status` | Takes `catalogId` and `jobId`. Reports job state, stage, progress, and coverage at completion. |
 | `cancel_analysis` | Takes `catalogId` and `jobId`. Requests cancellation of the current analysis. |
 | `list_bursts` | Takes `catalogId`, `jobId`, and optional `limit` and `cursor`. Returns completed rankings, including recommended frames, alternates, confidence, and available evidence. Defaults to 10 bursts per page, with a range of 1–25. |
-| `start_photo_assessment` | Takes `catalogId`, `sourceJobId` (the completed analysis job ID), `requestId`, `rubric`, exactly one of `burstId` or `photoIds`, and from version 3.5.4 an optional `checkSoftFrames`. Queues a local Qwen assessment. |
+| `start_photo_assessment` | Takes `catalogId`, `sourceJobId` (the completed analysis job ID), `requestId`, `rubric`, exactly one of `burstId` or `photoIds`, and an optional `checkSoftFrames`. Queues a local Qwen assessment. |
 | `get_photo_assessment_status` | Takes `requestId`. Reports state, cancellation, whether the result was cleared, and any failure code. |
-| `get_photo_assessment_result` | Takes `requestId`. Returns saved findings and per-photo errors. Burst assessments also include original ranks for the selected photos, the full burst frame count and, from version 3.5.4, the soft-frame check. |
+| `get_photo_assessment_result` | Takes `requestId`. Returns saved findings and per-photo errors. Burst assessments also include original ranks for the selected photos, the full burst frame count, and the soft-frame check. |
 | `cancel_photo_assessment` | Takes `requestId`. Cancels queued assessment work or requests cancellation of a running assessment. |
 
 After requesting cancellation, poll the corresponding status tool until the job

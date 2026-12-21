@@ -2,12 +2,12 @@
 title = "Supported RAW Files"
 linkTitle = "RAW Support"
 weight = 5
-lastmod = "2026-10-25"
+lastmod = "2026-12-21"
 tags = ["RAW", "formats", "ARW", "DNG", "ImageIO"]
 categories = ["user doc"]
 +++
 
-RawCull 3.3.5 added support for more RAW file extensions. Use the table to check which files RawCull looks for when you add a folder. Whether a file opens depends on the camera, its RAW settings, and your version of macOS.
+RawCull recognizes many RAW file extensions. Use the table to check which files RawCull looks for when you add a folder. Whether a file opens depends on the camera, its RAW settings, and your version of macOS.
 
 ## Recognized formats
 

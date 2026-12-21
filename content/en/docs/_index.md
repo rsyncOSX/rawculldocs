@@ -2,13 +2,26 @@
 title: RawCull
 linkTitle: Documentation
 menu: { main: { weight: 20 } }
-lastmod: 2026-12-19
+lastmod: 2026-12-21
 ---
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
 
 {{% alert title="" color="warning" %}}
 RawCull requires **macOS 27 (Golden Gate)** and an **Apple Silicon Mac**.  Download from  [Apple App Store](https://apps.apple.com/no/app/rawcull/id6759362764?mt=12).
+{{% /alert %}}
+
+<!--more-->
+
+{{% alert title="Install these two AI models first: CLIP and SAM 3" color="info" %}}
+All AI models in RawCull are optional and run on your Mac. These two help the most when you review bursts, and both are fast enough to use on many bursts:
+
+| Model | Download | On disk | What it does for your bursts |
+|---|---|---|---|
+| **DataComp CLIP** | 283 MB | 308 MB | Finds the bursts. It compares how photos look and groups similar frames. Each photo is indexed once and the result is saved, so regrouping and searching are quick. It also lets you search with words. |
+| **SAM 3** | 1.54 GB | 1.67 GB | Helps you choose within a burst. It outlines the bird or animal, so sharpness is measured on the subject and not the background. It marks possibly soft frames and ranks the burst again. The check takes about 4 seconds per photo on an M3 Pro Mac, and you can limit it to close calls. |
+
+Install them with **Settings > AI > Download AI Models**, and turn on **Use selected CLIP model for similarity**. The third model, Qwen, is a larger download (3.75 GB). It describes photos in words, and you can add it later. See [AI Analysis](/docs/ai/).
 {{% /alert %}}
 
 ## Quick Start
@@ -19,15 +32,13 @@ The recommended way to cull is the **Burst Groups** view. Scan the catalog once,
 
 Select **Add Catalog** and choose a folder of RAW files. The photos open in **Loupe** view.
 
-From version 3.5.4, the **next-step bar** at the top of the window names each of the steps below. Press its button or `Command-Return` to go on. See [Follow the Next Step](/docs/culling/#follow-the-next-step).
+The **next-step bar** at the top of the window names each of the steps below. Press its button or `Command-Return` to go on. See [Follow the Next Step](/docs/culling/#follow-the-next-step).
 
-![A catalog of RAW files open in Loupe view](/images/quickstart/1-catalog-loupe.jpg)
+![A catalog of RAW files open in Loupe view, with the next-step bar and the Find Burst Groups button at the top](/images/quickstart/1-catalog-loupe.jpg)
 
 ### 2. Scan the catalog for bursts
 
 Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores sharpness, indexes the photos, and groups visually similar frames into bursts. The **Review data** panel shows the progress of each step. Select **Cancel** to stop; the next try reuses the photos already compared.
-
-![Burst Groups before the scan, with the Find Burst Groups button](/images/quickstart/2-burst-groups-find.png)
 
 ### 3. Review the bursts
 
@@ -36,11 +47,11 @@ When the scan finishes, the overview shows how many bursts need review. Choose o
 - **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
 - **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus or have no animal in them and rank each burst more carefully, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
 
-![Burst Groups after the scan, in a version before 3.5.4](/images/quickstart/3-burst-groups-ready.png)
+![Burst Groups after the scan, with the Burst checks panel and the number of bursts that need review](/images/quickstart/2-burst-groups-ready.jpg)
 
-![The Needs Review queue, with the suggested best frame marked in each burst](/images/quickstart/4-burst-review-queue.jpg)
+![An open burst, with the suggested frame shown large and the burst's frames in the filmstrip](/images/quickstart/3-burst-open.jpg)
 
-Press `P` to keep, `X` to reject, or `2`–`5` to rate a photo. Photos that are not part of a burst are listed under **Single images**.
+Press `0` to keep, `X` to reject, or `2`–`5` to rate a photo. Photos that are not part of a burst are listed under **Single images**.
 
 ### 4. Copy your picks
 
@@ -63,13 +74,13 @@ Ratings, sharpness results, burst groups, and catalog state are saved automatica
 
 ## Get Help in the App
 
-From version 3.5.4, choose **Help > RawCull Help** or press `Command-?`. Help opens at the topic for the current view, and follows the main window until you choose another topic. Turn on **Follow Current View** to go back to following it.
+Choose **Help > RawCull Help** or press `Command-?`. Help opens at the topic for the current view, and follows the main window until you choose another topic. Turn on **Follow Current View** to go back to following it.
 
 The **?** buttons beside the controls open Help at the topic for those controls. Each topic says which AI models a control uses, whether they are available on your Mac, and what happens without them. Choose **Read more in the online guide** to come back here.
 
 ## Supported Files
 
-Starting with **RawCull 3.3.5**, catalogs accept more RAW formats, including Adobe DNG, Canon CR2/CR3/CRW, Fujifilm RAF, Olympus/OM System ORF, Panasonic RW2, and others alongside Sony ARW and Nikon NEF.
+Catalogs accept Sony ARW, Nikon NEF, Adobe DNG, Canon CR2/CR3/CRW, Fujifilm RAF, Olympus/OM System ORF, Panasonic RW2, and other RAW formats.
 
 RawCull can read embedded previews directly from ARW, DNG, and NEF files. For other recognized formats, it uses macOS to load previews. Preview and RAW development support can vary by camera and macOS version. See [Supported RAW Files](/docs/raw-support/) to check your files.
 

@@ -3,7 +3,7 @@ author = "Thomas Evensen"
 title = "AI Analysis"
 description = "Set up RawCull’s local AI models, choose a Review preset, and enable fast CLIP similarity."
 date = "2026-11-24"
-lastmod = "2026-12-19"
+lastmod = "2026-12-21"
 weight = 50
 tags = ["ai", "review", "clip"]
 categories = ["user doc"]
@@ -20,7 +20,7 @@ Choose **Download AI Models** to install the models you want to use. The AI
 settings show which models are available. Use **Check Again** to refresh their
 status.
 
-From version 3.5.4, [RawCull Help](/docs/#get-help-in-the-app) shows which models
+[RawCull Help](/docs/#get-help-in-the-app) shows which models
 each control uses and which are available on your Mac. Choose
 **Help > RawCull Help**, or the **?** button beside the controls.
 
@@ -30,10 +30,20 @@ each control uses and which are available on your Mac. Choose
 | **SAM 3** | Finds the outline of a subject and creates a mask. The [soft-frame check](/docs/similarity/#check-for-soft-frames) and **Focus check** use that outline to measure sharpness on the subject itself, even when the background contains sharp detail. The soft-frame check also uses SAM 3 to find the animal's head. |
 | **Qwen3-VL-2B-Instruct** | Looks at a photo preview and puts observations into words. It can comment on composition, exposure, and how clearly the subject is visible. Use its observations alongside your own inspection of the frame. |
 
+CLIP and SAM 3 are the most useful models for reviewing bursts, so install
+them first. CLIP groups the bursts, and SAM 3 checks which frames in a burst
+are soft.
+
+| Model | Download | On disk |
+| --- | --- | --- |
+| **DataComp CLIP** | 283 MB | 308 MB |
+| **SAM 3** | 1.54 GB | 1.67 GB |
+| **Qwen3-VL-2B-Instruct** | 3.75 GB | 5.40 GB |
+
 ## Choose a Review button
 
 Select or tag the photos you want to inspect, then open **AI Review** in the
-toolbar (called **Review** before version 3.5.4). Choose one of the three presets.
+toolbar. Choose one of the three presets.
 
 | Button | When to use it |
 | --- | --- |
