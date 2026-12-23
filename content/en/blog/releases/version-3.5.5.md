@@ -2,6 +2,7 @@
 author = "Thomas Evensen"
 title = "Version 3.5.5"
 date = "2026-12-23"
+lastmod = "2026-12-23"
 tags = ["changelog", "version 3.5.5"]
 categories = ["changelog"]
 +++
@@ -10,7 +11,7 @@ categories = ["changelog"]
 RawCull 3.5.5 is not released yet. What is described here can still change.
 {{% /alert %}}
 
-RawCull 3.5.5 follows [3.5.4]({{< relref "version-3.5.4.md" >}}). The soft-frame check gets **Focus Landing**, which says whether the camera focused on the animal or beside it. Each **Burst Review shortcut** now does one thing, and **L** saves a burst for later. **Copying** continues past files that are missing and shows rsync errors, and two smaller image faults are fixed.
+RawCull 3.5.5 follows [3.5.4]({{< relref "version-3.5.4.md" >}}). The soft-frame check gets **Focus Landing**, which says whether the camera focused on the animal or beside it, and the burst list shows which bursts are checked. Each **Burst Review shortcut** now does one thing, and **L** saves a burst for later. **Copying** continues past files that are missing and shows rsync errors, and two smaller image faults are fixed.
 
 ## App Store changelog
 
@@ -23,6 +24,9 @@ Focus Landing
 - Check for Soft Frames now also says where the autofocus point landed: on the subject, off it, at its edge, or not recorded. Needs the SAM 3 model.
 - Frames where the focus point missed the subject are marked Off subject.
 - Soft frames you checked before need checking once more.
+
+Burst list
+- Checked bursts are marked, with the number of possibly soft frames.
 
 Burst Review
 - L saves the burst for later.
@@ -54,6 +58,16 @@ After **Check for Soft Frames**, each frame also says where the camera's autofoc
 
 Focus Landing has not yet been tried on a large set of real bursts, so the limit between on and off the subject may change before the release.
 
+## Checked bursts in the burst list
+
+A burst that has been checked for soft frames now says so in the burst list, so you don't have to open it to find out.
+
+- **Soft frames checked** means that nothing was marked.
+- Otherwise the line counts the marks, for example **2 possibly soft · 1 with no subject · 1 off subject**.
+- A burst that isn't fully checked shows nothing.
+
+The counts cover the whole burst, also when a filter hides some of its frames.
+
 ## Burst Review shortcuts
 
 - **L** saves the open burst for later.
@@ -73,6 +87,6 @@ Focus Landing has not yet been tried on a large set of real bursts, so the limit
 
 ## Under the hood
 
-- Added unit tests for Focus Landing, the burst shortcuts, copying with missing files, preview requests and late focus results.
+- Added unit tests for Focus Landing, the burst list mark, the burst shortcuts, copying with missing files, preview requests and late focus results.
 
-These notes cover the changes since the `v3.5.4-494` tag, as of 23 December 2026. Focus Landing is on the `focus-landing` branch and not yet merged.
+These notes cover the changes since the `v3.5.4-494` tag, as of 23 December 2026. Focus Landing and the burst list mark are on the `focus-landing` branch and not yet merged.
