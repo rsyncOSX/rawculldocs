@@ -8,6 +8,7 @@ RawCull changes, listed by publication date. Each entry begins with a short summ
 
 ## Recent Changes
 
+- [Version 3.5.5]({{< relref "version-3.5.5.md" >}}) (**in development**) Adds **Focus Landing**, which says whether the camera focused on the subject, gives each **Burst Review shortcut** one meaning with **L** for Save for Later, and makes **copying** continue past missing files and show rsync errors.
 - [Version 3.5.4]({{< relref "version-3.5.4.md" >}}) Adds an **eye check** to Burst Review close-ups, moves frames with closed eyes last in **People Ranking**, ranks **group photos**, adds a **soft-frame check** that measures **only inside the bird or animal** and ranks the burst again, a **Burst checks** panel, in-app **Help** and a **next-step bar** that guides you through the cull, and makes Combined Review, caching and scanning more dependable.
 - [Version 3.5.3]({{< relref "version-3.5.3.md" >}}) Aligns **Burst Review** with **AI Assessment**: browse buttons that skip reviewed and deferred bursts, Mark Reviewed moves to the next open burst, a shared title with matching burst numbers, a **burst map** showing where you are among all bursts, an AI assessment that can be continued after a cancel, and faster zoom and review screens.
 - [Version 3.5.2]({{< relref "version-3.5.2.md" >}}) Adds **XMP sidecar** export and import of ratings, and copying sidecars with tagged files. Sharpness is compared within each burst, and close-up cards show the evidence behind each burst recommendation.
