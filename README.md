@@ -16,7 +16,7 @@ The documentation sidebar follows the review workflow: culling, sharpness and fo
 
 ## Local Preview and Build
 
-With Node.js and Go installed, run the following from the repository root.
+With Hugo 0.173.1 or later, Node.js and Go installed, run the following from the repository root.
 
 ```sh
 npm install
@@ -24,7 +24,7 @@ npm run serve
 npm run build:production
 ```
 
-The npm scripts put the project's Hugo Extended and Dart Sass executables on
+The npm scripts put the project's Dart Sass executable on
 `PATH`. If you run `hugo server` directly, Hugo needs a `sass` executable on
 your shell's `PATH`.
 
