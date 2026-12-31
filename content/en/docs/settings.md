@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 80
 tags = ["settings"]
 categories = ["user doc"]
-lastmod = "2026-11-24"
+lastmod = "2026-12-31"
 +++
 
 Open **RawCull > Settings** to change how the app previews, scores, and stores photos and results.
@@ -21,9 +21,9 @@ Open **RawCull > Settings** to change how the app previews, scores, and stores p
 
 **Sharpen Zoom Preview** uses macOS to develop the RAW file and sharpen fine detail. It is slower than using the embedded JPG and may not be available for every file.
 
-Use **Save Settings** after changing thumbnail or focus values. **Reset to Defaults** restores the values in that settings area. Scoring options are available from **Scoring Parameters** in the main window.
+Use **Save Settings** after changing thumbnail or focus values. **Reset to Defaults** restores the values in that settings area. Scoring options are under **More > Scoring Parameters** in the main window's toolbar.
 
-**Settings > AI** reports whether DataComp CLIP, SAM 3, and Qwen are available. Turn on **Use selected CLIP model for similarity** before indexing a catalog with CLIP for similarity and semantic search. **Download AI Models** opens the model manager, and **Check Again** refreshes model status.
+**Settings > AI** reports whether DataComp CLIP, SAM 3, and Qwen are available. Turn on **Use selected CLIP model for similarity** before indexing a catalog with CLIP for similarity and semantic search. **Download AI Models** opens the model manager, and **Check Again** refreshes model status. **Check eyes with Qwen** lets Qwen help decide whether eyes are open in burst close-ups and People Ranking. With it off, or without Qwen, RawCull uses the eye contours alone.
 
 AI features require macOS 27 (Golden Gate) and an Apple Silicon Mac. See [AI Analysis](/docs/ai/) for the purpose of each model.
 

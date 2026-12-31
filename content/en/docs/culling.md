@@ -5,10 +5,10 @@ date = "2026-07-15"
 weight = 10
 tags = ["culling"]
 categories = ["user doc"]
-lastmod = "2026-12-21"
+lastmod = "2026-12-31"
 +++
 
-RawCull records decisions without changing source photos. Add a folder as a catalog, then use **Loupe** to review one photograph at a time or **Grid** to work with many photographs.
+RawCull records decisions without changing source photos. Add a folder as a catalog, then open **Photos** (`Command-1`) and choose **Loupe** to review one photograph at a time or **Grid** to work with many photographs.
 
 ## Follow the Next Step
 
@@ -37,11 +37,15 @@ You don't have to follow the bar; every view works as before. Hide it with its c
 | Arrow keys | Previous or next photo |
 | `Z` | Show the embedded JPG at 100% zoom, centered on the autofocus point. It also works in the open zoom view |
 
-These shortcuts apply to the catalog culling workflow. In Burst Review, `P` means previous frame; use the shortcut help for the active view.
+These shortcuts apply to the catalog culling workflow. In an open burst, `P` means previous frame; see [Burst shortcuts](/docs/similarity/#burst-shortcuts).
 
-A rating key saves your decision and moves to the next photo. Use the colored toolbar controls to filter which photos you see. Your ratings stay the same.
+A rating key saves your decision and moves to the next photo. Use the **Rating** menu in the toolbar to show all photos, rejected photos, keepers, or one star rating from 2 to 5. Your ratings stay the same.
 
-In Grid view, use Command-click to select separate photographs or Shift-click to select a range. A rating key applies to the selection. Select two or more photographs and choose **Compare** to inspect up to four together.
+In Grid view, use Command-click to select separate photographs or Shift-click to select a range. A rating key applies to the selection. Click beside the thumbnails to deselect the photographs. Leaving the grid deselects them too, except when you go to **AI Review**, which uses them as its input.
+
+## Compare Photos
+
+Select two or more photographs in Grid view and choose **Compare** in the toolbar to inspect up to four together. Press Escape to close the comparison and go back to the view you opened it from. Choosing **Photos** in the toolbar also closes it.
 
 ## Inspect a Photo
 
@@ -58,6 +62,8 @@ Useful viewer keys are `+`/`-` for zoom, `J` for embedded JPG, `R` for developed
 Choose **Copy Keepers** in the next-step bar, or **File > Copy Keepers**. Select a destination, and copy either all keepers, marked with `P` or rated 2 stars or more, or only files at or above a rating from 2 to 5. **Dry run** is enabled initially so you can check the result before copying.
 
 RawCull uses the system’s rsync tool to copy files. It keeps the originals and leaves newer files in the destination folder alone.
+
+If some of the files no longer exist in the catalog folder, RawCull copies the others and names the missing ones. The run then counts as failed. Choose **View rsync output** to see the details, where errors have their own section.
 
 ## Export JPGs
 

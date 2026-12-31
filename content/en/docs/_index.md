@@ -2,7 +2,7 @@
 title: RawCull
 linkTitle: Documentation
 menu: { main: { weight: 20 } }
-lastmod: 2026-12-21
+lastmod: 2026-12-31
 ---
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
@@ -26,11 +26,11 @@ Install them with **Settings > AI > Download AI Models**, and turn on **Use sele
 
 ## Quick Start
 
-The recommended way to cull is the **Burst Groups** view. Scan the catalog once, then work through the bursts yourself or run burst checks first.
+The recommended way to cull is to work in **Bursts**. Scan the catalog once, then work through the bursts yourself or run burst checks first.
 
 ### 1. Add a catalog
 
-Select **Add Catalog** and choose a folder of RAW files. The photos open in **Loupe** view.
+Select **Add Catalog** and choose a folder of RAW files. The photos open in **Photos**, one at a time in the loupe.
 
 The **next-step bar** at the top of the window names each of the steps below. Press its button or `Command-Return` to go on. See [Follow the Next Step](/docs/culling/#follow-the-next-step).
 
@@ -38,14 +38,14 @@ The **next-step bar** at the top of the window names each of the steps below. Pr
 
 ### 2. Scan the catalog for bursts
 
-Open the **Burst Groups** view and select **Find Burst Groups**. RawCull scores sharpness, indexes the photos, and groups visually similar frames into bursts. The **Review data** panel shows the progress of each step. Select **Cancel** to stop; the next try reuses the photos already compared.
+Select **Bursts** in the toolbar (`Command-2`), then **Find Burst Groups**. You can also choose **Actions > Find Burst Groups**. RawCull scores sharpness, indexes the photos, and groups visually similar frames into bursts. The **Review data** panel shows the progress of each step. Select **Cancel** to stop; the next try reuses the photos already compared.
 
 ### 3. Review the bursts
 
 When the scan finishes, the overview shows how many bursts need review. Choose one of two ways forward:
 
-- **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Defer**.
-- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus or have no animal in them and rank each burst more carefully, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
+- **Walk through the bursts yourself.** Select **Review Next Burst** in the next-step bar, or **Needs review**. Each burst suggests a best frame. Select **Open burst** to compare the frames and rate them, or select **Mark Reviewed** or **Save for Later**.
+- **Run burst checks first.** In the **Burst checks** panel, turn on **Soft frames** to mark frames that may be out of focus or have no animal in them, show where the camera focused, and rank each burst more carefully, **AI comments** to have the local Qwen model describe the best two frames in each burst, or both. Choose **All bursts** or **Only close calls**, then select the run button. The checks can be wrong and never change your ratings, so review the results before you decide. See [Burst Checks](/docs/similarity/#burst-checks).
 
 ![Burst Groups after the scan, with the Burst checks panel and the number of bursts that need review](/images/quickstart/2-burst-groups-ready.jpg)
 
@@ -53,24 +53,28 @@ When the scan finishes, the overview shows how many bursts need review. Choose o
 
 Press `0` to keep, `X` to reject, or `2`–`5` to rate a photo. Photos that are not part of a burst are listed under **Single images**.
 
+The screenshots show an earlier version, so the toolbar and the buttons at the top of an open burst look different now.
+
 ### 4. Copy your picks
 
 Select **Copy Keepers** in the next-step bar, or **File > Copy Keepers**. Choose all keepers (marked with `P` or rated 2 stars or more) or a minimum rating from 2 to 5, and choose your editing folder. Check the **Dry run** result before copying.
 
-Ratings, sharpness results, burst groups, and catalog state are saved automatically on your Mac. **Loupe**, **Grid**, and **AI Analysis** are still available when you want to review photos one at a time. See [Similarity, Bursts, and Search](/docs/similarity/) and [AI Analysis](/docs/ai/) for details.
+Ratings, sharpness results, burst groups, and catalog state are saved automatically on your Mac. Use **Photos** to go through photos one at a time or as a grid, and **AI Review** for a closer look at a few of them. See [Similarity, Bursts, and Search](/docs/similarity/) and [AI Analysis](/docs/ai/) for details.
 
 ## Main Views
 
-| View | Purpose |
-|---|---|
-| Burst Groups | Recommended starting point. Find bursts, review the suggested frames, and run burst checks |
-| Loupe | Browse a list and inspect one photo at a time |
-| Grid | Rate, filter, and select many thumbnails |
-| Semantic Search | Find locally indexed photos using a written description |
-| AI Analysis | Review selected or rated photographs with SAM 3 + CLIP, Qwen Vision, or Objects |
-| Combined Review | Compare 1–8 finalists using the full photo, close-ups, and AI results. Enable it in AI settings. |
-| Rated | Show photos with saved culling data |
-| Compare | Inspect up to four selected photos closely |
+The four places in the middle of the toolbar are also in the **View** menu.
+
+| Place | Shortcut | Purpose |
+|---|---|---|
+| Photos | `Command-1` | All photos. Switch between **Loupe**, for one photo at a time, and **Grid**, to rate, filter, and select many |
+| Bursts | `Command-2` | Recommended starting point. Find burst groups, review the suggested frames, run burst checks, and search with words |
+| Rated | `Command-3` | Rated photos |
+| AI Review | `Command-4` | Take a closer look at 1–8 selected or tagged photos with **Focus check**, **Describe**, or **Full** |
+
+- **Compare** shows up to four selected photos side by side. See [Compare Photos](/docs/culling/#compare-photos).
+- The **Rating** menu in **Photos** and **Rated** filters by rating.
+- **Statistics** and **Scoring Parameters** are in the toolbar's **More** menu.
 
 ## Get Help in the App
 

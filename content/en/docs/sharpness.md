@@ -5,17 +5,19 @@ date = "2026-07-15"
 weight = 20
 tags = ["sharpness"]
 categories = ["user doc"]
-lastmod = "2026-12-21"
+lastmod = "2026-12-31"
 +++
 
 Sharpness scoring measures detail to help you decide which frame in a burst to keep. It gives every burst a quick first ranking.
 
 ## Score Photos
 
-1. Open **Grid** view.
+1. Open **Photos** and choose **Grid**.
 2. Choose **Score Sharpness**.
 
-RawCull scores the selected photos, the photos shown by the current star filter, or the whole catalog. It adjusts the focus threshold for those photos and saves their scores and detected subject labels.
+You can also choose **Actions > Score Sharpness**, which opens the grid for you.
+
+RawCull scores the selected photos, the photos shown by the **Rating** filter, or the whole catalog. It adjusts the focus threshold for those photos and saves their scores and detected subject labels.
 
 Choose **Re-score** after changing scoring parameters. Bursts you have already analysed are then ranked again, and your ratings and review marks are kept. If you score only selected photos, a burst is ranked again only when all of its photos were scored. Canceling a run discards that run's results.
 
@@ -32,6 +34,8 @@ The score is only comparable between frames of the same scene, so RawCull compar
 A featureless subject area, such as fog or plain sky, has no measurable focus, and its frames score 0.
 
 ## Scoring Parameters
+
+Open **More > Scoring Parameters** in the toolbar.
 
 For normal culling, use **Fast** quality with **Embedded Preview**. Use **Balanced** or **High Precision** when fine detail matters, and **RAW Demosaic** only for slower final checks when the installed macOS decoder supports the file.
 

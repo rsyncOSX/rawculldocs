@@ -3,7 +3,7 @@ author = "Thomas Evensen"
 title = "AI Analysis"
 description = "Set up RawCull’s local AI models, choose a Review preset, and enable fast CLIP similarity."
 date = "2026-11-24"
-lastmod = "2026-12-21"
+lastmod = "2026-12-31"
 weight = 50
 tags = ["ai", "review", "clip"]
 categories = ["user doc"]
@@ -27,7 +27,7 @@ each control uses and which are available on your Mac. Choose
 | Model | What it does |
 | --- | --- |
 | **DataComp CLIP** | Matches photos by visual content so RawCull can group similar frames. It also connects photos with words, so you can search for a description like “bird in flight” or check how closely a subject crop matches a description during review. |
-| **SAM 3** | Finds the outline of a subject and creates a mask. The [soft-frame check](/docs/similarity/#check-for-soft-frames) and **Focus check** use that outline to measure sharpness on the subject itself, even when the background contains sharp detail. The soft-frame check also uses SAM 3 to find the animal's head. |
+| **SAM 3** | Finds the outline of a subject and creates a mask. The [soft-frame check](/docs/similarity/#check-for-soft-frames) and **Focus check** use that outline to measure sharpness on the subject itself, even when the background contains sharp detail. The soft-frame check also uses SAM 3 to find the animal's head and to see whether the camera's focus point landed on the animal. |
 | **Qwen3-VL-2B-Instruct** | Looks at a photo preview and puts observations into words. It can comment on composition, exposure, and how clearly the subject is visible. Use its observations alongside your own inspection of the frame. |
 
 CLIP and SAM 3 are the most useful models for reviewing bursts, so install
@@ -43,7 +43,7 @@ are soft.
 ## Choose a Review button
 
 Select or tag the photos you want to inspect, then open **AI Review** in the
-toolbar. Choose one of the three presets.
+toolbar (`Command-4`). Choose one of the three presets.
 
 | Button | When to use it |
 | --- | --- |
@@ -51,7 +51,7 @@ toolbar. Choose one of the three presets.
 | **Describe** | Use this for a written overview of each photo. Qwen looks at the whole preview once per photo. |
 | **Full** | Use this for a closer look at a few hard-to-choose frames. It combines Qwen’s overview with subject masks, focus measurements, and CLIP relevance when the models are available. Deeper settings can inspect more crops and run additional Qwen checks. |
 
-From the results, you can tag, rate, or mark photos as reviewed.
+A review takes 1–8 photos. From the results, you can tag, rate, or mark photos as reviewed. A review never changes a rating by itself.
 
 **Full review takes time and uses more memory.** Full and Describe can run
 with **16 GB of unified memory**. RawCull recommends **32 GB** for these
@@ -63,8 +63,8 @@ standard depth and allow extra time for the models to load and process them.
 For fast similarity indexing and burst grouping, install **DataComp CLIP**
 and turn on **Use selected CLIP model for similarity** in **Settings → AI**.
 This is the recommended setting for catalog similarity. It also enables
-search by description after indexing. Open **Similarity** and choose
-**Re-index** if you already indexed the catalog with another model or with
+search by description after indexing. Open **Bursts** and choose
+**More > Re-index Catalog** if you already indexed the catalog with another model or with
 Apple Vision. See [Similarity, Bursts, and Search](/docs/similarity/).
 
 ## Run AI comments on bursts

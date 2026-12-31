@@ -5,7 +5,7 @@ date = "2026-07-15"
 weight = 100
 tags = ["security", "privacy"]
 categories = ["user doc"]
-lastmod = "2026-11-11"
+lastmod = "2026-12-31"
 +++
 
 RawCull is designed for local photo culling. Core culling works offline, and AI indexing, search, and review run on the Mac.
@@ -40,4 +40,4 @@ The app's privacy behavior is separate from this website. The site is hosted on 
 
 ## Retained Review Inputs
 
-Combined Review can retain exact model inputs and crops locally for inspection. Combined Review can also save a limited amount of model output that it rejected. That option is off by default. Its controls can clear retained inputs or rejected responses. **Settings > Cache > Delete Cache** also deletes saved Combined Reviews, masks, retained inputs, and review history. **Delete Saved Files** separately deletes saved catalog records, ratings, and analysis results; see [Cache](/docs/cache/).
+**AI Review** can retain exact model inputs and crops locally for inspection. It can also save a limited amount of model output that it rejected. That option is off by default. The controls under **Review settings & retained data** can clear retained inputs or rejected responses. **Settings > Cache > Delete Cache** also deletes saved reviews, masks, retained inputs, and review history. **Delete Saved Files** separately deletes saved catalog records, ratings, and analysis results; see [Cache](/docs/cache/).
