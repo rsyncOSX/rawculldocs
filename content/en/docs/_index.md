@@ -2,7 +2,7 @@
 title: RawCull
 linkTitle: Documentation
 menu: { main: { weight: 20 } }
-lastmod: 2026-12-31
+lastmod: 2027-01-02
 ---
 
 Use RawCull to decide which RAW photos to keep before editing. You can preview and rate photos, compare similar frames, and copy your picks to an editing folder. RawCull leaves the originals untouched.
@@ -12,6 +12,14 @@ RawCull requires **macOS 27 (Golden Gate)** and an **Apple Silicon Mac**.  Downl
 {{% /alert %}}
 
 <!--more-->
+
+## Developed and Tested Since January 2026
+
+- **988 automated tests** in the app check things like reading RAW files, sharpness, saved ratings and copying. The packages it is built on have more than 450 of their own.
+- **514 real RAW photos** from Sony, Canon and Fujifilm cameras are used to test the main functions, with the same AI models as the app. None of the 16 tests failed in the latest full run.
+- **54 versions** have been made in the first year, and the source code is open.
+
+Read [how RawCull was developed]({{< relref "/blog/releases/development-history.md" >}}) and [how it is tested](/docs/how-rawcull-is-tested/), including what the tests don't show. The figures are for version 3.5.6, as of 31 December 2026.
 
 {{% alert title="Install these two AI models first: CLIP and SAM 3" color="info" %}}
 All AI models in RawCull are optional and run on your Mac. These two help the most when you review bursts, and both are fast enough to use on many bursts:

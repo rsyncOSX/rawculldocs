@@ -6,6 +6,8 @@ weight = 10
 
 RawCull changes, listed by publication date. Each entry begins with a short summary, followed by the detailed changelog.
 
+For a short summary of the first year, with figures from the source code, see [How RawCull Was Developed]({{< relref "development-history.md" >}}).
+
 ## Recent Changes
 
 - [Version 3.5.6]({{< relref "version-3.5.6.md" >}}) (**submitted to the App Store**, waiting for Apple's approval) Reorganizes the **main toolbar** into **Photos**, **Bursts**, **Rated** and **AI Review**, adds **Checks** and **Display** menus to an open burst, adds **Focus Landing**, which says whether the camera focused on the subject, marks checked bursts in the **burst list**, puts the photo first in **Close-ups**, gives each **Burst Review shortcut** one meaning with **L** for Save for Later, and makes **copying** continue past missing files and show rsync errors.
